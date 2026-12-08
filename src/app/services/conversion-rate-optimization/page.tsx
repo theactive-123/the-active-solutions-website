@@ -21,6 +21,7 @@ export const metadata: Metadata = pageMetadata({
   title: "Conversion Rate Optimization Services",
   description: DESCRIPTION,
   path: PATH,
+  image: "/images/og/conversion-rate-optimization.jpg",
 });
 
 const PROBLEMS = [

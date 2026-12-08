@@ -5,7 +5,7 @@ import { site } from "@/lib/site";
 
 export const metadata = pageMetadata({
   title: "Terms & Conditions",
-  description: `The terms that apply when you use the ${site.name} website, including content ownership, acceptable use, liability and how project engagements are agreed.`,
+  description: `The terms for using The Active Solutions website: who owns the content, acceptable use, limits of liability and how project engagements are agreed.`,
   path: "/terms",
 });
 

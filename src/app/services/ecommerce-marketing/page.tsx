@@ -20,9 +20,11 @@ const DESCRIPTION =
   "Ecommerce marketing for Shopify brands: Meta, Google and TikTok ads, creative production and Klaviyo email and SMS, run as one strategy with clear reporting.";
 
 export const metadata = pageMetadata({
-  title: "Ecommerce Marketing Agency for Growth & Retention",
+  title: "Ecommerce Marketing Agency | The Active Solutions",
+  fullTitle: true,
   description: DESCRIPTION,
   path: PATH,
+  image: "/images/og/ecommerce-marketing.jpg",
 });
 
 const SERVICES = [

@@ -144,6 +144,15 @@
   }
 }
 
+/* Text is generated from data attributes so the HTML itself carries none (see Preloader.tsx). */
+.preloader [data-text]::before {
+  content: attr(data-text);
+}
+
+.num::before {
+  content: attr(data-value);
+}
+
 /* ------------------------------------------------------------- words + counter */
 .words {
   display: flex;

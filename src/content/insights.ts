@@ -11,6 +11,8 @@ export type TocItem = { id: string; text: string };
 export type Insight = {
   slug: string;
   title: string;
+  /** SEO title set in WordPress (Yoast), used for <title> instead of the long post title. */
+  seoTitle?: string;
   /** Hero headline; text between *asterisks* renders as the red italic serif accent. */
   heroTitle: string;
   excerpt: string;

@@ -19,11 +19,13 @@ export function LogoMarquee() {
     <ul role="list" className={styles.row} aria-hidden={hidden || undefined}>
       {Array.from({ length: REPEAT }, (_, r) =>
         LOGOS.map((l) => {
-          // Only the first set of the first half is announced; the rest are visual repeats.
-          const decorative = hidden || r > 0;
+          // Only the first set of the first half is announced; the repeats are aria-hidden, so
+          // their alt text is never read twice but still names the image for crawlers.
           return (
             <li key={`${r}-${l.alt}`} aria-hidden={!hidden && r > 0 ? true : undefined}>
-              <Image src={l.src} alt={decorative ? "" : l.alt} width={l.w} height={l.h} className={`${styles.logo} ${styles[l.size]}`} />
+              {/* unoptimized: the PNGs are 6-9 KB already; skipping the resizer keeps the 30 repeated
+                  tags short (no srcset), which was a large share of the page's HTML */}
+              <Image src={l.src} alt={`${l.alt} logo`} width={l.w} height={l.h} unoptimized className={`${styles.logo} ${styles[l.size]}`} />
             </li>
           );
         }),

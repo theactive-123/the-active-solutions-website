@@ -19,8 +19,10 @@ const DESCRIPTION =
 
 export const metadata = pageMetadata({
   title: "White Label Shopify Development for Agencies",
+  fullTitle: true,
   description: DESCRIPTION,
   path: PATH,
+  image: "/images/og/white-label-shopify.jpg",
 });
 
 const SERVICES = [

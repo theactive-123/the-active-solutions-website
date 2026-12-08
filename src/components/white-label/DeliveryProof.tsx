@@ -44,7 +44,7 @@ export function DeliveryProof() {
               <span className={styles.avatar}>
                 <Image
                   src="/images/brand/logo-mark.png"
-                  alt=""
+                  alt="The Active Solutions logo"
                   width={44}
                   height={44}
                 />

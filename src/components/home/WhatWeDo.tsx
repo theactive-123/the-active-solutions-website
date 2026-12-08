@@ -60,7 +60,7 @@ export function WhatWeDo() {
                 <h3 className={styles.title}>{p.title}</h3>
                 <p className={styles.tagline}>{p.tagline}</p>
                 <div className={styles.icon} aria-hidden="true">
-                  <Image src={p.icon} alt="" width={300} height={300} />
+                  <Image src={p.icon} alt={`${p.title.replace(/\.$/, "")} service icon`} width={300} height={300} />
                 </div>
                 <p className={styles.text}>{p.text}</p>
                 <ul role="list" className={styles.tags}>

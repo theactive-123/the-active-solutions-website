@@ -89,7 +89,7 @@ export function Team() {
     TEAM.map((m) => (
       <li key={`${m.name}-${hidden}`} className={styles.card} aria-hidden={hidden || undefined}>
         <span className={styles.avatar}>
-          {m.photo ? <Image src={m.photo} alt="" width={89} height={89} /> : <span className={styles.initials}>{initials(m.name)}</span>}
+          {m.photo ? <Image src={m.photo} alt={`${m.name}, ${m.role}`} width={89} height={89} /> : <span className={styles.initials}>{initials(m.name)}</span>}
         </span>
         <span className={styles.who}>
           <span className={styles.name}>

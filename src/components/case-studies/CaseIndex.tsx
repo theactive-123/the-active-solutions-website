@@ -69,7 +69,7 @@ export function CaseIndex({ projects }: { projects: Project[] }) {
                 <span>{p.platform}</span>
               </span>
               <span className={styles.thumb} aria-hidden="true">
-                <Image src={p.image} alt="" fill sizes="160px" />
+                <Image src={p.image} alt={`${p.name} Shopify store home page`} fill sizes="160px" />
               </span>
               <span className={styles.go} aria-hidden="true">
                 <svg width="22" height="22" viewBox="0 0 22 22">
@@ -84,7 +84,7 @@ export function CaseIndex({ projects }: { projects: Project[] }) {
       <div ref={preview} className={styles.preview} data-show={active !== null} aria-hidden="true">
         {projects.map((p, i) => (
           <div key={p.slug} className={styles.previewImg} data-active={active === i}>
-            <Image src={p.image} alt="" fill sizes="420px" />
+            <Image src={p.image} alt={`${p.name} Shopify store home page`} fill sizes="420px" />
           </div>
         ))}
         <span className={styles.previewLabel}>View case study</span>

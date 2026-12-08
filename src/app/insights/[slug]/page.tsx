@@ -31,7 +31,11 @@ export async function generateMetadata({ params }: PageProps<"/insights/[slug]">
   const article = await getInsight(slug);
   if (!article) notFound();
   const path = insightPath(article.slug);
-  const base = pageMetadata({ title: article.title, description: article.description, path, type: "article", publishedTime: article.date });
+  // <title>: the Yoast SEO title when one is set (post titles are often long), with the
+  // " | The Active Solutions" suffix only while the whole title stays within 60 characters.
+  const seoTitle = article.seoTitle || article.title;
+  const fullTitle = seoTitle.length + ` | ${site.name}`.length > 60;
+  const base = pageMetadata({ title: seoTitle, description: article.description, path, type: "article", publishedTime: article.date, fullTitle });
   const image = { url: absoluteImage(article.cover.src), width: article.cover.width, height: article.cover.height, alt: article.cover.alt };
   return {
     ...base,

@@ -142,7 +142,7 @@ export function Header() {
       >
         <div className={styles.bar}>
           <Link href="/" className={styles.brand} aria-label={`${site.name}, home`}>
-            <Logo />
+            <Logo eager />
           </Link>
 
           <nav className={styles.nav} aria-label="Main">

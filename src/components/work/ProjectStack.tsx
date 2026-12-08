@@ -84,7 +84,7 @@ export function ProjectStack({ projects, total = projects.length }: { projects: 
               </span>
               <span className={styles.viewport}>
                 <span className={styles.shot} data-shot>
-                  <Image src={p.image} alt="" fill sizes="(min-width: 900px) 52vw, 92vw" className={styles.img} />
+                  <Image src={p.image} alt={`${p.name} Shopify store home page`} fill sizes="(min-width: 900px) 52vw, 92vw" className={styles.img} />
                 </span>
               </span>
             </Link>

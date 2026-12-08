@@ -17,7 +17,7 @@ type WpPost = {
   excerpt: { rendered: string };
   content: { rendered: string };
   categories: number[];
-  yoast_head_json?: { og_description?: string; description?: string };
+  yoast_head_json?: { title?: string; og_description?: string; description?: string };
   _embedded?: {
     author?: { name?: string; description?: string }[];
     "wp:featuredmedia"?: { source_url?: string; alt_text?: string; media_details?: { width?: number; height?: number } }[];
@@ -77,6 +77,7 @@ function mapPost(post: WpPost, categoryNames: Map<number, string>): Insight {
   return {
     slug: post.slug,
     title,
+    seoTitle: htmlToText(post.yoast_head_json?.title ?? "") || undefined,
     heroTitle: accentTitle(title),
     excerpt: clip(excerpt, 220),
     description: clip(htmlToText(seo || excerpt), 160),

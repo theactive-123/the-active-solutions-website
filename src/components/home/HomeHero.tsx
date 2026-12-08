@@ -29,7 +29,7 @@ export function HomeHero() {
               />
             </div>
             <h1 id="home-title" className={`display ${styles.title}`} data-hero-title>
-              #1 Trusted <em>Shopify Agency</em> for DTC Brands
+              <em>Shopify Agency</em> for DTC Brands
             </h1>
           </div>
 
@@ -37,7 +37,7 @@ export function HomeHero() {
             <TiltVisual className={styles.visual}>
               <Image
                 src="/images/brand/logo-3d.png"
-                alt=""
+                alt="The Active Solutions 3D logo"
                 width={514}
                 height={520}
                 loading="eager"

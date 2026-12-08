@@ -11,7 +11,7 @@ export function InsightCard({ article, headingLevel = "h3" }: { article: Insight
     <article className={styles.card}>
       <Link href={insightPath(article.slug)} className={styles.link}>
         <div className={styles.media}>
-          <Image src={article.cover.src} alt="" width={article.cover.width} height={article.cover.height} sizes="(min-width: 1100px) 28vw, (min-width: 700px) 45vw, 92vw" className={styles.img} />
+          <Image src={article.cover.src} alt={article.cover.alt || article.title} width={article.cover.width} height={article.cover.height} sizes="(min-width: 1100px) 28vw, (min-width: 700px) 45vw, 92vw" className={styles.img} />
           <span className={styles.pill}>{article.category}</span>
           <span className={styles.go} aria-hidden="true">
             <svg width="20" height="20" viewBox="0 0 20 20" fill="none">

@@ -32,6 +32,8 @@ export type Project = {
   text: string;
   /** Short paragraph (Work page, case study intro). */
   summary: string;
+  /** Meta description for the case study page, 140-155 characters. */
+  metaDescription: string;
   /** Case study hero headline; *asterisks* mark the red italic accent. */
   headline: string;
   scope: string[];
@@ -59,6 +61,8 @@ const shots = (slug: string, captions: [string, string, string]): DetailShot[] =
 export const projects: Project[] = [
   {
     slug: "the-thermolab",
+    metaDescription:
+      "How we designed and built The ThermoLab's Shopify store for red light therapy, saunas and PEMF mats: the challenge, our approach and what we shipped.",
     name: "The ThermoLab",
     domain: "thethermolab.com",
     image: "/images/work/the-thermolab.jpg",
@@ -114,6 +118,8 @@ export const projects: Project[] = [
   },
   {
     slug: "heybuddy",
+    metaDescription:
+      "How we built HeyBuddy's Shopify store to sell a new kind of QR smart pet tag: the challenge, our design and build approach, and the features we shipped.",
     name: "HeyBuddy",
     domain: "heybuddy.io",
     image: "/images/work/heybuddy.jpg",
@@ -169,6 +175,8 @@ export const projects: Project[] = [
   },
   {
     slug: "peak-motion",
+    metaDescription:
+      "How we built Peak Motion's limited-edition Shopify store for training apparel sold across Europe: the challenge, our approach and the features we shipped.",
     name: "Peak Motion",
     domain: "peakmotion.fit",
     image: "/images/work/peak-motion.jpg",
@@ -224,6 +232,8 @@ export const projects: Project[] = [
   },
   {
     slug: "dermalyft",
+    metaDescription:
+      "How we designed Dermalyft's Shopify store for luxury skincare and beauty tech to feel premium and build trust: the challenge, our approach and the build.",
     name: "Dermalyft",
     domain: "dermalyft.com",
     image: "/images/work/dermalyft.jpg",
@@ -279,6 +289,8 @@ export const projects: Project[] = [
   },
   {
     slug: "glo",
+    metaDescription:
+      "How we built a Shopify Plus site for The Glo Companies' family of brands and their wholesale partners: the challenge, our approach and features shipped.",
     name: "Glo",
     domain: "glo.co",
     image: "/images/work/glo.jpg",
@@ -334,6 +346,8 @@ export const projects: Project[] = [
   },
   {
     slug: "moodup",
+    metaDescription:
+      "How we built Moo'd Up's Shopify store for a protein chocolate milk mix, making the nutrition story clear: the challenge, our approach and what we shipped.",
     name: "Moo'd Up",
     domain: "moodupmilk.com",
     image: "/images/work/moodup.jpg",

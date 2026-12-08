@@ -19,7 +19,8 @@ const DESCRIPTION =
   "Meet The Active Solutions: a Shopify and DTC growth team building, optimizing and marketing Shopify stores for brands in the US, UK and Gulf.";
 
 export const metadata = pageMetadata({
-  title: "About Us: Shopify Growth Agency for DTC Brands",
+  title: "About The Active Solutions | Shopify & DTC Agency",
+  fullTitle: true,
   description: DESCRIPTION,
   path: PATH,
 });

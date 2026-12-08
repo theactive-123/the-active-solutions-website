@@ -19,6 +19,10 @@ const WORDS = ["Design", "Build", "Grow"];
 const SCROLL_KEYS = new Set(["ArrowDown", "ArrowUp", "PageDown", "PageUp", "Home", "End", " "]);
 
 /**
+ * All visible text here is drawn by CSS from data attributes (see Preloader.module.css), so the
+ * HTML holds no text: search engines and AI tools never read "000%" or the tagline as the
+ * first content of the page. The whole element is also aria-hidden.
+ *
  * First-load preloader. It is server-rendered (so nothing flashes before it) and shown while
  * <html> has `is-preloading`. Progress follows real loading (fonts, first-screen images,
  * window load), never runs faster than MIN_TIME and never waits longer than MAX_TIME.
@@ -115,7 +119,7 @@ export function Preloader() {
       const int = Math.round(shown);
       if (int === lastInt) return;
       lastInt = int;
-      count.textContent = String(int).padStart(3, "0");
+      count.dataset.value = String(int).padStart(3, "0");
       ring.style.strokeDashoffset = String(RING * (1 - shown / 100));
       words.forEach((w, i) => w.toggleAttribute("data-on", shown >= (i * 100) / WORDS.length + 4));
     };
@@ -230,8 +234,8 @@ export function Preloader() {
         <div className={styles.glow} />
         <canvas className={styles.canvas} data-pl-canvas />
         <div className={styles.top}>
-          <span data-pl-out>The Active Solutions</span>
-          <span data-pl-out>[ SHOPIFY &amp; DTC GROWTH ]</span>
+          <span data-pl-out data-text="The Active Solutions" />
+          <span data-pl-out data-text="[ SHOPIFY & DTC GROWTH ]" />
         </div>
 
         <div className={styles.center}>
@@ -240,7 +244,7 @@ export function Preloader() {
               <circle cx="60" cy="60" r="52" className={styles.track} />
               <circle cx="60" cy="60" r="52" className={styles.progress} data-pl-ring strokeDasharray={RING} strokeDashoffset={RING} />
             </svg>
-            <Image src="/images/brand/logo-mark.png" alt="" width={78} height={72} loading="eager" fetchPriority="high" className={styles.logo} />
+            <Image src="/images/brand/logo-mark.png" alt="The Active Solutions logo" width={78} height={72} loading="eager" fetchPriority="high" className={styles.logo} />
           </div>
         </div>
 
@@ -248,13 +252,13 @@ export function Preloader() {
           <ul role="list" className={styles.words} data-pl-out>
             {WORDS.map((w) => (
               <li key={w} data-pl-word>
-                {w === "Grow" ? <em>{w}.</em> : `${w}.`}
+                {w === "Grow" ? <em data-text={`${w}.`} /> : <span data-text={`${w}.`} />}
               </li>
             ))}
           </ul>
           <p className={styles.count} data-pl-out>
-            <span data-pl-count>000</span>
-            <span className={styles.pct}>%</span>
+            <span className={styles.num} data-pl-count data-value="000" />
+            <span className={styles.pct} data-text="%" />
           </p>
         </div>
       </div>

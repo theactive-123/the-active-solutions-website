@@ -1,22 +1,31 @@
 import type { Metadata } from "next";
 import { site } from "./site";
 
+/** Share image (og:image). A path is taken as a 1200×630 card; pass the real size for anything else. */
+type ShareImage = string | { url: string; width: number; height: number };
+
+/** Site-wide share card, used when a page has no image of its own. */
+export const DEFAULT_SHARE_IMAGE = "/images/og/default.jpg";
+
 type PageMeta = {
   title: string;
   description: string;
   path: string;
-  image?: string;
+  image?: ShareImage;
   type?: "website" | "article";
   publishedTime?: string;
   noIndex?: boolean;
+  /** Use `title` as the whole <title>, without the " | The Active Solutions" suffix. */
+  fullTitle?: boolean;
 };
 
 /** Builds consistent per-page metadata: canonical URL, Open Graph and Twitter cards. */
-export function pageMetadata({ title, description, path, image, type = "website", publishedTime, noIndex }: PageMeta): Metadata {
+export function pageMetadata({ title, description, path, image, type = "website", publishedTime, noIndex, fullTitle }: PageMeta): Metadata {
   const url = `${site.url}${path}`;
-  const images = image ? [{ url: image, width: 1200, height: 630, alt: title }] : undefined;
+  const share = typeof image === "object" ? image : { url: image ?? DEFAULT_SHARE_IMAGE, width: 1200, height: 630 };
+  const images = [{ ...share, alt: title }];
   return {
-    title,
+    title: fullTitle ? { absolute: title } : title,
     description,
     alternates: { canonical: path },
     openGraph: {
@@ -26,10 +35,10 @@ export function pageMetadata({ title, description, path, image, type = "website"
       description,
       siteName: site.name,
       locale: site.locale,
-      ...(images && { images }),
+      images,
       ...(publishedTime && { publishedTime }),
     },
-    twitter: { card: "summary_large_image", title, description, ...(image && { images: [image] }) },
+    twitter: { card: "summary_large_image", title, description, images: [share.url] },
     ...(noIndex && { robots: { index: false, follow: true } }),
   };
 }

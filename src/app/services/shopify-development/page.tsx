@@ -24,6 +24,7 @@ export const metadata: Metadata = pageMetadata({
   title: "Shopify Development Services",
   description: DESCRIPTION,
   path: PATH,
+  image: "/images/og/shopify-development.jpg",
 });
 
 const SERVICES = [

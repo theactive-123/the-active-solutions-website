@@ -7,7 +7,7 @@ export function CloudLogo() {
   return (
     <div className={styles.wrap} aria-hidden="true">
       <TiltVisual className={styles.logo}>
-        <Image src="/images/brand/logo-3d.png" alt="" width={400} height={405} sizes="(min-width: 1024px) 20vw, 50vw" />
+        <Image src="/images/brand/logo-3d.png" alt="The Active Solutions 3D logo" width={400} height={405} sizes="(min-width: 1024px) 20vw, 50vw" />
       </TiltVisual>
       <Image src="/images/home/cloud.png" alt="" width={900} height={600} className={styles.cloud} sizes="(min-width: 1024px) 40vw, 90vw" />
       <Image src="/images/home/cloud.png" alt="" width={900} height={600} className={`${styles.cloud} ${styles.cloud2}`} sizes="(min-width: 1024px) 40vw, 90vw" />

@@ -26,10 +26,11 @@ export async function generateMetadata({ params }: PageProps<"/case-studies/[slu
   const project = getProject(slug);
   if (!project) notFound();
   return pageMetadata({
-    title: `${project.name} Case Study: ${project.platform} for ${project.industry}`,
-    description: `${project.summary.slice(0, 120).replace(/\s+\S*$/, "")}… How we designed and built the ${project.name} Shopify store.`,
+    title: `${project.name} Shopify Case Study | The Active Solutions`,
+    fullTitle: true,
+    description: project.metaDescription,
     path: caseStudyPath(project.slug),
-    image: project.image,
+    image: { url: project.image, ...project.imageSize },
     type: "article",
   });
 }

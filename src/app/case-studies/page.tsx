@@ -18,9 +18,10 @@ import { site } from "@/lib/site";
 import styles from "./page.module.css";
 
 export const metadata = pageMetadata({
-  title: "Case Studies: Shopify Projects & Results",
+  title: "Shopify Case Studies | The Active Solutions",
+  fullTitle: true,
   description:
-    "How we designed and built Shopify stores for DTC brands: ThermoLab, HeyBuddy, Peak Motion, Dermalyft, Glo and Moo'd Up. The challenge, our approach and what changed.",
+    "Shopify case studies from The Active Solutions: ThermoLab, HeyBuddy, Peak Motion, Dermalyft, Glo and Moo'd Up. The challenge, our approach and the build.",
   path: "/case-studies",
 });
 
@@ -70,7 +71,7 @@ export default function CaseStudiesPage() {
           />
           <div className={styles.featured}>
             <Link href={caseStudyPath(featured.slug)} className={styles.featuredMedia} data-cursor="View" aria-label={`${featured.name} case study`}>
-              <BrowserFrame src={featured.image} domain={featured.domain} alt="" />
+              <BrowserFrame src={featured.image} domain={featured.domain} alt={`${featured.name} Shopify store home page`} />
             </Link>
             <div className={styles.featuredInfo}>
               <p className={styles.featuredName} data-reveal>

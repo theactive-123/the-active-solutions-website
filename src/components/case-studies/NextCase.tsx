@@ -23,7 +23,7 @@ export function NextCase({ project }: { project: Project }) {
           </span>
         </span>
         <span className={styles.media} aria-hidden="true">
-          <Image src={project.image} alt="" fill sizes="60vw" />
+          <Image src={project.image} alt={`${project.name} Shopify store home page`} fill sizes="60vw" />
         </span>
       </Link>
     </section>

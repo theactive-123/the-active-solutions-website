@@ -4,6 +4,10 @@ import { cityPath, countries, countryPath } from "@/content/locations";
 import { caseStudyPath, projects } from "@/content/work";
 import { services, site } from "@/lib/site";
 import { absoluteImage, getInsights } from "@/lib/wordpress";
+import lastmod from "@/content/lastmod.json";
+
+/** Date each page's content last changed (from git history, see scripts/lastmod.mjs). */
+const LASTMOD: Record<string, string> = lastmod;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const insights = await getInsights();
@@ -26,7 +30,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ];
 
   return [
-    ...pages.map((p) => ({ url: `${site.url}${p.path}`, changeFrequency: p.changeFrequency, priority: p.priority })),
+    ...pages.map((p) => ({
+      url: `${site.url}${p.path}`,
+      ...(LASTMOD[p.path] && { lastModified: LASTMOD[p.path] }),
+      changeFrequency: p.changeFrequency,
+      priority: p.priority,
+    })),
     ...insights.map((a) => ({
       url: `${site.url}${insightPath(a.slug)}`,
       lastModified: a.modified,

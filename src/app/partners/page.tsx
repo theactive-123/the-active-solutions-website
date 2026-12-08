@@ -18,6 +18,7 @@ import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "Agency Partnerships & White-Label Delivery",
+  fullTitle: true,
   description:
     "Partner with The Active Solutions: white-label Shopify development, web design, PPC and email marketing delivered under your agency's brand and workflow.",
   path: "/partners",
