@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
 import { JsonLd } from "@/components/JsonLd";
 import { withAccent } from "@/components/case-studies/accent";
 import { LocationHero } from "@/components/locations/Heroes";
@@ -28,12 +27,14 @@ export async function generateMetadata({ params }: PageProps<"/locations/[countr
   };
 }
 
-export default function CountryPage({ params }: PageProps<"/locations/[country]">) {
-  return (
-    <Suspense fallback={<section className="theme-dark" style={{ minHeight: "100svh" }} aria-busy="true" />}>
-      <CountryContent params={params} />
-    </Suspense>
-  );
+/**
+ * Every known slug is prerendered by generateStaticParams. The page is not wrapped in
+ * <Suspense>: with a boundary, React streams the content after a placeholder and inlines its
+ * swap script, whose "/$" and "/&" markers Google crawled as URLs (TAS-21). Unknown slugs get a
+ * real 404 from src/proxy.ts.
+ */
+export default async function CountryPage({ params }: PageProps<"/locations/[country]">) {
+  return <CountryContent params={params} />;
 }
 
 async function CountryContent({ params }: { params: PageProps<"/locations/[country]">["params"] }) {

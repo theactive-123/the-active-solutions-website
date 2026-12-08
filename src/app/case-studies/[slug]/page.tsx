@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
 import { MotionEngine } from "@/components/motion/MotionEngine";
 import { CaseHero } from "@/components/case-studies/CaseHero";
 import { DetailShot } from "@/components/case-studies/DetailShot";
@@ -36,21 +35,14 @@ export async function generateMetadata({ params }: PageProps<"/case-studies/[slu
   });
 }
 
-/** Static shell shown while the case study streams in. */
-function CaseSkeleton() {
-  return <section className={`${styles.skeleton} theme-dark`} aria-busy="true" aria-label="Loading case study" />;
-}
-
 /**
- * Every known slug is prerendered by generateStaticParams; params are read inside <Suspense>
- * (required with Cache Components). Unknown slugs get a real 404 from src/proxy.ts.
+ * Every known slug is prerendered by generateStaticParams. The page is not wrapped in
+ * <Suspense>: with a boundary, React streams the content after a placeholder and inlines its
+ * swap script, whose "/$" and "/&" markers Google crawled as URLs (TAS-21). Unknown slugs get a
+ * real 404 from src/proxy.ts.
  */
-export default function CaseStudyPage({ params }: PageProps<"/case-studies/[slug]">) {
-  return (
-    <Suspense fallback={<CaseSkeleton />}>
-      <CaseStudy params={params} />
-    </Suspense>
-  );
+export default async function CaseStudyPage({ params }: PageProps<"/case-studies/[slug]">) {
+  return <CaseStudy params={params} />;
 }
 
 async function CaseStudy({ params }: { params: PageProps<"/case-studies/[slug]">["params"] }) {

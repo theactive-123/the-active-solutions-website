@@ -4,7 +4,20 @@
  */
 
 /** `team` marks articles credited to the agency rather than a person. */
-export type InsightAuthor = { name: string; role: string; photo?: string; team?: boolean };
+export type InsightAuthor = {
+  /** Display name from WordPress (Users → Profile). */
+  name: string;
+  /** Job title for known team members (see TEAM in lib/wordpress); empty otherwise. */
+  role: string;
+  /** Biographical Info from the WordPress profile, as paragraphs. */
+  bio: string[];
+  /** WordPress profile picture when one is set, else the team photo on this site, else none. */
+  photo?: string;
+  /** Author archive on the blog, used as sameAs in the BlogPosting schema. */
+  profileUrl?: string;
+  /** Posted from a login-style account ("admin"): credited to the company instead of a person. */
+  team?: boolean;
+};
 
 export type TocItem = { id: string; text: string };
 

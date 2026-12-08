@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
 import { JsonLd } from "@/components/JsonLd";
 import { withAccent } from "@/components/case-studies/accent";
 import { LocationHero } from "@/components/locations/Heroes";
@@ -30,15 +29,13 @@ export async function generateMetadata({ params }: PageProps<"/locations/[countr
 }
 
 /**
- * Prerendered for every city by generateStaticParams; params are read inside <Suspense>
- * (required with Cache Components). Unknown slugs get a real 404 from src/proxy.ts.
+ * Every known slug is prerendered by generateStaticParams. The page is not wrapped in
+ * <Suspense>: with a boundary, React streams the content after a placeholder and inlines its
+ * swap script, whose "/$" and "/&" markers Google crawled as URLs (TAS-21). Unknown slugs get a
+ * real 404 from src/proxy.ts.
  */
-export default function CityPage({ params }: PageProps<"/locations/[country]/[city]">) {
-  return (
-    <Suspense fallback={<section className="theme-dark" style={{ minHeight: "100svh" }} aria-busy="true" />}>
-      <CityContent params={params} />
-    </Suspense>
-  );
+export default async function CityPage({ params }: PageProps<"/locations/[country]/[city]">) {
+  return <CityContent params={params} />;
 }
 
 async function CityContent({ params }: { params: PageProps<"/locations/[country]/[city]">["params"] }) {

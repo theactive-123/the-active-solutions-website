@@ -1,7 +1,3 @@
-.skeleton {
-  min-height: 100svh;
-}
-
 .challenge {
   display: grid;
   gap: 40px clamp(40px, 5vw, 100px);

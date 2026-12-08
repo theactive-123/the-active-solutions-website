@@ -1,13 +1,11 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
 import { JsonLd } from "@/components/JsonLd";
 import { ArticleBody } from "@/components/insights/ArticleBody";
 import { ArticleHero } from "@/components/insights/ArticleHero";
 import { ArticleToc } from "@/components/insights/ArticleToc";
-import { ArticleSkeleton } from "@/components/insights/ArticleSkeleton";
-import { AuthorCard } from "@/components/insights/AuthorCard";
+import { AuthorBox, AuthorCard } from "@/components/insights/AuthorCard";
 import { InsightCard } from "@/components/insights/InsightCard";
 import { ReadingProgress } from "@/components/insights/ReadingProgress";
 import { SectionLabel } from "@/components/insights/SectionLabel";
@@ -58,16 +56,14 @@ export async function generateMetadata({ params }: PageProps<"/insights/[slug]">
 }
 
 /**
- * Every known slug is prerendered by generateStaticParams. The params are read inside
- * <Suspense> so the route also has an instant static shell (Partial Prefetching) and
- * unknown slugs stream a 404 instead of blocking.
+ * Every known slug is prerendered by generateStaticParams; posts published later render on
+ * first request. The page is not wrapped in
+ * <Suspense>: with a boundary, React streams the content after a placeholder and inlines its
+ * swap script, whose "/$" and "/&" markers Google crawled as URLs (TAS-21). Unknown slugs get a
+ * real 404 from src/proxy.ts.
  */
-export default function InsightPage({ params }: PageProps<"/insights/[slug]">) {
-  return (
-    <Suspense fallback={<ArticleSkeleton />}>
-      <InsightArticle params={params} />
-    </Suspense>
-  );
+export default async function InsightPage({ params }: PageProps<"/insights/[slug]">) {
+  return <InsightArticle params={params} />;
 }
 
 async function InsightArticle({ params }: { params: PageProps<"/insights/[slug]">["params"] }) {
@@ -92,9 +88,19 @@ async function InsightArticle({ params }: { params: PageProps<"/insights/[slug]"
     articleSection: article.category,
     timeRequired: `PT${article.readingMinutes}M`,
     inLanguage: "en",
+    // Author from the WordPress profile: name, bio, picture and the author page on the blog.
     author: article.author.team
-      ? { "@id": `${site.url}/#organization` }
-      : { "@type": "Person", name: article.author.name, jobTitle: article.author.role, url: `${site.url}/about` },
+      ? { "@type": "Organization", "@id": `${site.url}/#organization`, name: site.name }
+      : {
+          "@type": "Person",
+          name: article.author.name,
+          ...(article.author.role && { jobTitle: article.author.role }),
+          ...(article.author.bio.length && { description: article.author.bio.join(" ") }),
+          ...(article.author.photo && { image: absoluteImage(article.author.photo) }),
+          ...(article.author.profileUrl && { sameAs: [article.author.profileUrl] }),
+          url: `${site.url}/about`,
+          worksFor: { "@id": `${site.url}/#organization` },
+        },
     publisher: { "@id": `${site.url}/#organization` },
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
     isPartOf: { "@id": `${site.url}/insights#blog` },
@@ -126,6 +132,7 @@ async function InsightArticle({ params }: { params: PageProps<"/insights/[slug]"
             </div>
             <article id="article-body" className={styles.main} aria-labelledby="page-title">
               <ArticleBody html={article.html} />
+              <AuthorBox author={article.author} />
             </article>
             <aside className={styles.aside} aria-label="Share and author">
               <ShareLinks url={url} title={article.title} />

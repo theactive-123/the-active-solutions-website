@@ -59,7 +59,11 @@ const nextConfig = {
     imageSizes: [128, 256, 384],
     qualities: [75, 85],
     // Featured images of WordPress posts (see src/lib/wordpress).
-    remotePatterns: [{ protocol: "https", hostname: wordpressHost, pathname: "/wp-content/uploads/**" }],
+    // Featured images and author pictures (WordPress uploads or Gravatar).
+    remotePatterns: [
+      { protocol: "https", hostname: wordpressHost, pathname: "/wp-content/uploads/**" },
+      { protocol: "https", hostname: "secure.gravatar.com", pathname: "/avatar/**" },
+    ],
   },
   async headers() {
     return [

@@ -8,6 +8,7 @@ import { decodeEntities, htmlToText, prepareArticleHtml } from "./html";
 export const WORDPRESS_TAG = "wordpress";
 
 type WpTerm = { id: number; name: string; slug: string; taxonomy: string };
+type WpAuthor = { name?: string; description?: string; link?: string; avatar_urls?: Record<string, string> };
 type WpPost = {
   slug: string;
   date: string;
@@ -19,7 +20,7 @@ type WpPost = {
   categories: number[];
   yoast_head_json?: { title?: string; og_description?: string; description?: string };
   _embedded?: {
-    author?: { name?: string; description?: string }[];
+    author?: WpAuthor[];
     "wp:featuredmedia"?: { source_url?: string; alt_text?: string; media_details?: { width?: number; height?: number } }[];
     "wp:term"?: WpTerm[][];
   };
@@ -29,7 +30,7 @@ type WpPost = {
 const FALLBACK_COVER = { src: "/images/insights/cover-fallback.jpg", width: 1600, height: 1000, alt: "" };
 
 /** Team members get their photo and role when their name is set as the WordPress display name. */
-const TEAM: Record<string, Omit<InsightAuthor, "name">> = {
+const TEAM: Record<string, { role: string; photo?: string }> = {
   "mirza abbas": { role: "CEO, The Active Solutions", photo: "/images/team/mirza-abbas.png" },
   "shahzaib ali": { role: "Co-Founder & Creative Director", photo: "/images/team/shahzaib-ali.png" },
   "m arsalan": { role: "The Active Solutions", photo: "/images/team/m-arsalan.png" },
@@ -39,11 +40,53 @@ const TEAM: Record<string, Omit<InsightAuthor, "name">> = {
 /** Login-style names ("admin") are not shown publicly; the article is credited to the team. */
 const GENERIC_AUTHORS = new Set(["", "admin", "administrator", "editor", "wordpress"]);
 
-function mapAuthor(raw?: { name?: string; description?: string }): InsightAuthor {
+/** Largest avatar WordPress offers for the author (Gravatar or an avatar plugin). */
+function wpAvatar(raw?: WpAuthor) {
+  const urls = raw?.avatar_urls ?? {};
+  const size = Object.keys(urls).map(Number).sort((a, b) => b - a)[0];
+  return size ? urls[String(size)] : undefined;
+}
+
+function mapAuthor(raw?: WpAuthor): InsightAuthor {
   const name = decodeEntities(raw?.name ?? "").trim();
-  if (GENERIC_AUTHORS.has(name.toLowerCase())) return { name: `${site.name} team`, role: "Shopify experts", team: true };
+  if (GENERIC_AUTHORS.has(name.toLowerCase())) return { name: `${site.name} team`, role: "Shopify experts", bio: [], team: true };
   const member = TEAM[name.toLowerCase().replace(/[^a-z ]/g, "").replace(/\s+/g, " ")];
-  return { name, role: member?.role ?? (raw?.description ? htmlToText(raw.description) : site.name), photo: member?.photo };
+  const bio = decodeEntities(raw?.description ?? "")
+    .split(/\r?\n\s*\r?\n/)
+    .map((p) => htmlToText(p))
+    .filter(Boolean);
+  return { name, role: member?.role ?? "", bio, photo: wpAvatar(raw) ?? member?.photo, profileUrl: raw?.link || undefined };
+}
+
+/**
+ * WordPress always returns an avatar URL: when the author has no Gravatar it points to the grey
+ * "mystery person" default. Ask Gravatar for a 404 instead of the default to tell the two apart;
+ * without a real picture the author's team photo on this site is used (or initials).
+ */
+async function resolvePhotos(articles: Insight[]) {
+  const checked = new Map<string, Promise<boolean>>();
+  const isReal = (url: string) => {
+    if (!/gravatar\.com\/avatar\//.test(url)) return Promise.resolve(true); // avatar plugin upload
+    if (!checked.has(url)) {
+      const probe = url.replace(/([?&])d=[^&]*/, "$1d=404");
+      checked.set(
+        url,
+        fetch(probe.includes("d=404") ? probe : `${probe}${probe.includes("?") ? "&" : "?"}d=404`, { method: "HEAD" })
+          .then((r) => r.ok)
+          .catch(() => false),
+      );
+    }
+    return checked.get(url)!;
+  };
+  for (const a of articles) {
+    const wp = a.author.photo && !a.author.photo.startsWith("/") ? a.author.photo : undefined;
+    if (!wp) continue;
+    if (!(await isReal(wp))) {
+      const member = TEAM[a.author.name.toLowerCase().replace(/[^a-z ]/g, "").replace(/\s+/g, " ")];
+      a.author = { ...a.author, photo: member?.photo };
+    }
+  }
+  return articles;
 }
 
 /**
@@ -112,7 +155,7 @@ export async function getInsights(): Promise<Insight[]> {
     ]);
     cacheLife({ stale: 300, revalidate: 300, expire: 86_400 });
     const names = new Map(categories.filter((c) => c.slug !== "uncategorized").map((c) => [c.id, decodeEntities(c.name)]));
-    return posts.map((p) => mapPost(p, names));
+    return await resolvePhotos(posts.map((p) => mapPost(p, names)));
   } catch (error) {
     console.error("[wordpress] Could not load posts:", error);
     cacheLife({ stale: 60, revalidate: 60, expire: 300 });
