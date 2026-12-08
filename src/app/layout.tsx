@@ -62,7 +62,9 @@ const GA_ID = "G-509X68CBRB";
 // engine has not booted within 4s (script error, slow device) content is shown regardless.
 // `is-preloading` shows the preloader from the first paint; if it has not finished within 10s
 // it is removed and on-load animations are released anyway.
-const motionBoot = `(function(d){var r=d.documentElement;r.classList.add('is-preloading');setTimeout(function(){if(r.classList.contains('is-preloading')){r.classList.remove('is-preloading');window.dispatchEvent(new Event('tas:intro'))}},10000);if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){r.classList.add('js-motion');setTimeout(function(){if(!r.classList.contains('motion-ready'))r.classList.remove('js-motion')},4000)}})(document)`;
+// The preloader plays once per visitor and only on the homepage: never on other pages, on
+// refresh or on later visits (remembered in localStorage; if storage is blocked it is skipped).
+const motionBoot = `(function(d){var r=d.documentElement,show=false;try{if(location.pathname==='/'&&!localStorage.getItem('tas-intro')){localStorage.setItem('tas-intro','1');show=true}}catch(e){}if(show)r.classList.add('is-preloading');setTimeout(function(){if(r.classList.contains('is-preloading')){r.classList.remove('is-preloading');window.dispatchEvent(new Event('tas:intro'))}},10000);if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){r.classList.add('js-motion');setTimeout(function(){if(!r.classList.contains('motion-ready'))r.classList.remove('js-motion')},4000)}})(document)`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

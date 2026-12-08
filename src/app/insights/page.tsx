@@ -13,6 +13,9 @@ import { absoluteImage, getInsights, insightCategories } from "@/lib/wordpress";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 
+/** Blog topics shown as filters even before they have posts (WordPress category names). */
+const CORE_CATEGORIES = ["Shopify", "Marketing", "CRO", "Pakistan"];
+
 export const metadata: Metadata = pageMetadata({
   title: "Shopify & Ecommerce Insights",
   description:
@@ -23,7 +26,8 @@ export const metadata: Metadata = pageMetadata({
 export default async function InsightsPage() {
   const articles = await getInsights();
   const featured = articles.find((a) => a.featured) ?? articles[0];
-  const categories = insightCategories(articles);
+  // The four core topics always show as filters; any other category with posts follows.
+  const categories = [...new Set([...CORE_CATEGORIES, ...insightCategories(articles)])];
 
   const blogJsonLd = {
     "@context": "https://schema.org",
@@ -70,6 +74,15 @@ export default async function InsightsPage() {
           <Button href="/insights#subscribe">Subscribe for new articles</Button>
         </div>
       </InsightsHero>
+
+      <section className="section theme-paper" aria-labelledby="about-blog-title" style={{ paddingBottom: 0 }}>
+        <div className="container">
+          <SectionLabel id="about-blog-title">ABOUT THIS BLOG</SectionLabel>
+          <p className="body" style={{ maxWidth: 860, fontSize: "var(--fs-lead)", lineHeight: 1.6 }} data-reveal>
+            The Active Solutions blog is where our team writes down what we learn building and growing Shopify stores. You will find practical guides on Shopify and Shopify Plus development, store speed and platform migrations; conversion rate optimization, from product pages to checkout; paid media on Meta, Google and TikTok; and email and SMS retention with Klaviyo. We also cover ecommerce in Pakistan: payment gateways, courier and cash-on-delivery operations, what a store costs in PKR, and selling from Pakistan to customers in the US, UK and Gulf. Every article is written for founders and marketing teams who run a store day to day, so each one ends with steps you can act on. Subscribe below to get new articles first.
+          </p>
+        </div>
+      </section>
 
       {featured ? (
         <>
