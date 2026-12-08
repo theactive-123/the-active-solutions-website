@@ -3,12 +3,13 @@ export type Shape = "pinwheel" | "petals" | "cross" | "brackets";
 
 
 export function ShapeIcon({ shape, className }: { shape: Shape; className?: string }) {
-  const common = { className, width: 84, height: 84, viewBox: "0 0 84 84", "aria-hidden": true as const };
+  const common = { className, width: 84, height: 84, viewBox: "0 0 84 84", "aria-hidden": true as const, focusable: "false" as const };
   switch (shape) {
     case "pinwheel":
       // Two long ellipses crossing in an X
       return (
         <svg {...common} fill="currentColor">
+          <title>Pinwheel shape</title>
           <ellipse cx="42" cy="42" rx="47" ry="15" transform="rotate(45 42 42)" />
           <ellipse cx="42" cy="42" rx="47" ry="15" transform="rotate(-45 42 42)" />
         </svg>
@@ -17,6 +18,7 @@ export function ShapeIcon({ shape, className }: { shape: Shape; className?: stri
       // Four heart-shaped petals pointing to the centre
       return (
         <svg {...common} fill="currentColor">
+          <title>Petals shape</title>
           {[0, 90, 180, 270].map((a) => (
             <path key={a} d="M40.5 40.5 9 31Q2 29 2 20Q2 2 20 2Q29 2 31 9Z" transform={`rotate(${a} 42 42)`} />
           ))}
@@ -26,6 +28,7 @@ export function ShapeIcon({ shape, className }: { shape: Shape; className?: stri
       // Two rounded bars in an X with a diamond hole in the middle
       return (
         <svg {...common}>
+          <title>Cross shape</title>
           <defs>
             <mask id="shape-cross-hole">
               <rect width="84" height="84" fill="#fff" />
@@ -42,6 +45,7 @@ export function ShapeIcon({ shape, className }: { shape: Shape; className?: stri
       // A bowl on top of an arch, meeting at the waist
       return (
         <svg {...common} fill="none" stroke="currentColor" strokeWidth="17">
+          <title>Brackets shape</title>
           <path d="M7 0a35 35 0 0 0 70 0" />
           <path d="M7 84a35 35 0 0 1 70 0" />
         </svg>

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { ShapeIcon } from "@/components/ui/ShapeIcon";
 import styles from "./CreativeFormats.module.css";
+import { decorativeAlt } from "@/lib/decorative-alt";
 
 /** Static ad mock: two ad variants that fan out on hover (an A/B test in miniature). */
 function StaticAdVisual() {
@@ -17,7 +18,7 @@ function StaticAdVisual() {
       </div>
       <div className={`${styles.ad} ${styles.adA}`}>
         <span className={styles.adTag}>Variant A</span>
-        <Image src="/images/marketing/orb-hero.png" alt="" width={290} height={290} className={styles.adOrb} sizes="160px" />
+        <Image src="/images/marketing/orb-hero.png" alt={decorativeAlt("/images/marketing/orb-hero.png")} width={290} height={290} className={styles.adOrb} sizes="160px" />
         <span className={styles.adHead}>
           The glow
           <br />
@@ -40,7 +41,8 @@ function UgcVisual() {
             <span>@ayesha.reviews</span>
           </span>
           <span className={styles.play}>
-            <svg width="22" height="24" viewBox="0 0 22 24">
+            <svg width="22" height="24" viewBox="0 0 22 24" aria-hidden="true" focusable="false">
+              <title>Play</title>
               <path d="M21 12 1 23V1z" fill="currentColor" />
             </svg>
           </span>

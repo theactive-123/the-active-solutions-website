@@ -29,7 +29,8 @@ export function CaseCard({ project, index, headingLevel = "h3" }: { project: Pro
         <p className={styles.text}>{project.text}</p>
         <span className={styles.more} aria-hidden="true">
           Read case study
-          <svg width="40" height="10" viewBox="0 0 40 10" fill="none">
+          <svg width="40" height="10" viewBox="0 0 40 10" fill="none" aria-hidden="true" focusable="false">
+            <title>Arrow</title>
             <path d="M0 5h38M34 1l4 4-4 4" stroke="currentColor" strokeWidth="1.2" />
           </svg>
         </span>

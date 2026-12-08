@@ -28,7 +28,8 @@ export function ExtendList({ items }: { items: ExtendItem[] }) {
             </span>
             <h3 className={styles.title}>{item.title}</h3>
             <p className={styles.text}>{item.text}</p>
-            <svg className={styles.arrow} width="122" height="14" viewBox="0 0 122 14" fill="none" aria-hidden="true">
+            <svg className={styles.arrow} width="122" height="14" viewBox="0 0 122 14" fill="none" aria-hidden="true" focusable="false">
+              <title>Arrow</title>
               <path d="M0 7h119M113 1l6 6-6 6" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </Link>

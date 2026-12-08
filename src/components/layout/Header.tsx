@@ -171,7 +171,8 @@ export function Header() {
                   onClick={() => setDropdown((d) => (d === "services" ? null : "services"))}
                 >
                   Services
-                  <svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true" className={styles.chev}>
+                  <svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true" className={styles.chev} focusable="false">
+                    <title>Open menu</title>
                     <path d="M1 1l4 4 4-4" stroke="currentColor" fill="none" strokeWidth="1.4" />
                   </svg>
                 </button>
@@ -201,7 +202,8 @@ export function Header() {
                   onClick={() => setDropdown((d) => (d === "locations" ? null : "locations"))}
                 >
                   Locations
-                  <svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true" className={styles.chev}>
+                  <svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true" className={styles.chev} focusable="false">
+                    <title>Open menu</title>
                     <path d="M1 1l4 4 4-4" stroke="currentColor" fill="none" strokeWidth="1.4" />
                   </svg>
                 </button>

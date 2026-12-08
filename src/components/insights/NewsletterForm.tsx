@@ -104,7 +104,8 @@ export function NewsletterForm() {
       <p id={statusId} role="status" aria-live="polite" className={`${styles.status} ${status.kind === "error" ? styles.statusError : ""}`}>
         {status.kind === "success" && (
           <>
-            <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" className={styles.tick}>
+            <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" className={styles.tick} focusable="false">
+              <title>Checkmark</title>
               <path d="M3.5 9.5 7.5 13l7-8" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
             {status.message}

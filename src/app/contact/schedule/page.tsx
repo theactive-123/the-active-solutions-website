@@ -42,7 +42,8 @@ const pageJsonLd = {
 
 function Tick() {
   return (
-    <svg className={styles.tick} width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+    <svg className={styles.tick} width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <title>Checkmark</title>
       <circle cx="12" cy="12" r="12" fill="currentColor" />
       <path d="M7 12.3l3.2 3.2 6.6-6.9" stroke="#fff" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
@@ -65,14 +66,16 @@ export default function SchedulePage() {
             </p>
             <ul role="list" className={styles.pills} aria-label="Meeting format" data-reveal-stagger="0.08">
               <li className={styles.pill}>
-                <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false">
+                  <title>Clock</title>
                   <circle cx="7" cy="7" r="6" stroke="currentColor" strokeWidth="1.5" fill="none" />
                   <path d="M7 3.8V7l2.2 1.4" stroke="currentColor" strokeWidth="1.5" fill="none" strokeLinecap="round" />
                 </svg>
                 30 minutes
               </li>
               <li className={styles.pill}>
-                <svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true">
+                <svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true" focusable="false">
+                  <title>Video call</title>
                   <rect x="1" y="1" width="10" height="10" rx="2" stroke="currentColor" strokeWidth="1.5" fill="none" />
                   <path d="M11 5l4-2.5v7L11 7" stroke="currentColor" strokeWidth="1.5" fill="none" strokeLinejoin="round" />
                 </svg>

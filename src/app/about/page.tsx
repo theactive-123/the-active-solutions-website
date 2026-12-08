@@ -13,6 +13,7 @@ import { Location } from "@/components/about/Location";
 import { IndustryTiles } from "@/components/about/IndustryTiles";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
+import { decorativeAlt } from "@/lib/decorative-alt";
 
 const PATH = "/about";
 const DESCRIPTION =
@@ -126,7 +127,7 @@ export default function AboutPage() {
         secondary={{ label: "Explore our work", href: "/work" }}
         visual={
           <TiltVisual className="figma-crop">
-            <Image src="/images/about/star-cta.png" alt="" width={637} height={637} sizes="(min-width: 1024px) 30vw, 70vw" />
+            <Image src="/images/about/star-cta.png" alt={decorativeAlt("/images/about/star-cta.png")} width={637} height={637} sizes="(min-width: 1024px) 30vw, 70vw" />
           </TiltVisual>
         }
       />

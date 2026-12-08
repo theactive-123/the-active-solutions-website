@@ -41,12 +41,12 @@ export function Testimonials({ page, limit = 3 }: { page: TestimonialPage; limit
                   <p>&ldquo;{t.quote}&rdquo;</p>
                 </blockquote>
                 <figcaption className={styles.person}>
-                  <span className={styles.avatar}>
-                    {t.photo ? <Image src={t.photo} alt={`${t.name || t.role}, ${t.company}`} width={56} height={56} /> : initials(t.name || t.company)}
+                  <span className={styles.avatar} aria-hidden={t.photo ? undefined : true}>
+                    {t.photo ? <Image src={t.photo} alt={`${t.name}, ${t.company}`} width={56} height={56} /> : initials(t.company)}
                   </span>
                   <span>
-                    <b>{t.name || t.role}</b>
-                    <span className={styles.role}>{t.name ? `${t.role}, ${t.company}` : t.company}</span>
+                    <b>{t.name}</b>
+                    <span className={styles.role}>{[t.role, t.detail ?? t.company].filter(Boolean).join(", ")}</span>
                   </span>
                 </figcaption>
               </figure>

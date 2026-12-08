@@ -2,6 +2,7 @@ import Image from "next/image";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Logo } from "@/components/ui/Logo";
 import styles from "./Silos.module.css";
+import { decorativeAlt } from "@/lib/decorative-alt";
 
 const USUAL = ["A dev agency", "A separate ads agency", "A freelancer for email", "Reports that never match"];
 const OURS = ["Store", "Paid media", "CRO", "Retention"];
@@ -12,7 +13,7 @@ function GiantRow() {
       {["One team", "One scoreboard", "One team", "One scoreboard"].map((t, i) => (
         <span key={i} className={styles.giantItem}>
           {t}
-          <Image src="/images/icons/asterisk.svg" alt="" width={90} height={85} className={styles.star} />
+          <Image src="/images/icons/asterisk.svg" alt={decorativeAlt("/images/icons/asterisk.svg")} width={90} height={85} className={styles.star} />
         </span>
       ))}
     </span>

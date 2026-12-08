@@ -269,7 +269,8 @@ export function ContactForm({
                 <label className={styles.chip}>
                   <input type="checkbox" name="services" value={s} checked={values.services.includes(s)} onChange={() => toggleService(s)} />
                   <span className={styles.chipTick} aria-hidden="true">
-                    <svg width="12" height="10" viewBox="0 0 12 10">
+                    <svg width="12" height="10" viewBox="0 0 12 10" aria-hidden="true" focusable="false">
+                      <title>Checkmark</title>
                       <path d="M1 5.2l3.3 3.3L11 1.5" stroke="currentColor" strokeWidth="1.8" fill="none" strokeLinecap="round" />
                     </svg>
                   </span>
@@ -319,7 +320,8 @@ export function ContactForm({
                 aria-describedby={errors.consent ? `${id("consent")}-error` : undefined}
                 onChange={(e) => update("consent", e.target.checked)}
               />
-              <svg viewBox="0 0 14 14" aria-hidden="true">
+              <svg viewBox="0 0 14 14" aria-hidden="true" focusable="false">
+                <title>Checkmark</title>
                 <path d="M2.5 7.3l2.9 2.9L11.5 4" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" pathLength={1} />
               </svg>
             </span>
@@ -344,7 +346,8 @@ export function ContactForm({
             role="alert"
             className={`${styles.status} ${styles.full} ${status === "error" ? styles.statusError : styles.statusInfo}`}
           >
-            <svg className={styles.statusIcon} width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+            <svg className={styles.statusIcon} width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+              <title>Information</title>
               <circle cx="8" cy="8" r="8" fill="currentColor" opacity="0.9" />
               <path d="M8 4v5M8 11.4v.4" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" />
             </svg>

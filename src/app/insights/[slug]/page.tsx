@@ -17,6 +17,7 @@ import { insightPath, relatedInsights } from "@/content/insights";
 import { absoluteImage, getInsight, getInsights } from "@/lib/wordpress";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
+import { decorativeAlt } from "@/lib/decorative-alt";
 
 export async function generateStaticParams() {
   const articles = await getInsights();
@@ -165,7 +166,7 @@ async function InsightArticle({ params }: { params: PageProps<"/insights/[slug]"
         }
         text="Tell us about your store, your current challenges and what you want to achieve. We'll discuss the requirements and prepare a clear project scope."
         primary={{ label: "Discuss Your Shopify Project", href: "/contact" }}
-        visual={<Image src="/images/insights/cube-3d.png" alt="" width={622} height={622} className="figma-crop" sizes="(min-width: 1024px) 30vw, 70vw" />}
+        visual={<Image src="/images/insights/cube-3d.png" alt={decorativeAlt("/images/insights/cube-3d.png")} width={622} height={622} className="figma-crop" sizes="(min-width: 1024px) 30vw, 70vw" />}
       />
       <MotionEngine />
     </>

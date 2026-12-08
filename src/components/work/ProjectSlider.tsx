@@ -221,11 +221,13 @@ export function ProjectSlider({ slides }: { slides: Slide[] }) {
           ))}
           <button type="button" className={styles.pause} onClick={() => setPaused((p) => !p)} aria-label={paused ? "Play slideshow" : "Pause slideshow"}>
             {paused ? (
-              <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+              <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
+                <title>Play</title>
                 <path d="M3 1.5v9l7.5-4.5z" fill="currentColor" />
               </svg>
             ) : (
-              <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+              <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
+                <title>Pause</title>
                 <path d="M3 1.5h2v9H3zM7 1.5h2v9H7z" fill="currentColor" />
               </svg>
             )}

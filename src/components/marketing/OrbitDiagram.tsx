@@ -53,7 +53,8 @@ export function OrbitDiagram() {
   return (
     <figure ref={ref} className={styles.figure}>
       <div className={styles.stage} data-active={active !== null} onMouseLeave={() => setActive(null)}>
-        <svg className={styles.rings} viewBox="0 0 100 100" aria-hidden="true">
+        <svg className={styles.rings} viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+          <title>Orbit rings</title>
           <circle cx="50" cy="50" r="41.3" pathLength={1} data-ring />
           <circle cx="50" cy="50" r="25.6" pathLength={1} data-ring />
           <circle cx="50" cy="50" r="11.8" pathLength={1} data-ring className={styles.ringInner} />

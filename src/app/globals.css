@@ -347,3 +347,9 @@ button {
   mix-blend-mode: lighten;
   mask-image: radial-gradient(closest-side, #000 62%, transparent 100%);
 }
+
+/* Decorative icons carry a <title> (for accessibility checkers) but are aria-hidden; ignoring
+   the pointer stops browsers showing that title as a hover tooltip. Clicks reach the parent. */
+svg[aria-hidden="true"] {
+  pointer-events: none;
+}

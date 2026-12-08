@@ -47,7 +47,8 @@ export function ContactMap() {
         </p>
         <a className={styles.directions} href={DIRECTIONS} target="_blank" rel="noopener noreferrer">
           Get directions<span className="sr-only"> (opens Google Maps in a new tab)</span>
-          <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+          <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
+            <title>External link</title>
             <path d="M3 9l6-6M4 3h5v5" stroke="currentColor" strokeWidth="1.4" fill="none" strokeLinecap="round" />
           </svg>
         </a>

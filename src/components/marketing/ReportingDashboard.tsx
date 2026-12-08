@@ -34,7 +34,8 @@ export function ReportingDashboard() {
       <p className={styles.label} aria-hidden="true">
         ECOMMERCE PERFORMANCE — SAMPLE LAYOUT
       </p>
-      <svg className={styles.chart} viewBox="0 0 662 217" preserveAspectRatio="none" aria-hidden="true">
+      <svg className={styles.chart} viewBox="0 0 662 217" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <title>Sample performance chart</title>
         <defs>
           <linearGradient id="dash-fill" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stopColor="#ea2229" stopOpacity="0.28" />

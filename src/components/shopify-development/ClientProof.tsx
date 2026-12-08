@@ -3,22 +3,21 @@ import { Button } from "@/components/ui/Button";
 import { Laptop } from "./Laptop";
 import { CountUp } from "./CountUp";
 import styles from "./ClientProof.module.css";
+import { testimonials } from "@/content/testimonials";
 
-/*
- * PLACEHOLDER TESTIMONIAL: the quote and name were empty grey boxes in Figma.
- * Replace with a real, approved client quote before launch.
- */
+/* The ThermoLab's approved quote, from src/content/testimonials.ts. */
+const thermolab = testimonials.find((t) => t.project === "the-thermolab" && t.approved)!;
 const TESTIMONIAL = {
-  quote:
-    "They rebuilt our Shopify store around how our customers actually buy. Enquiries picked up within weeks, and the site is far easier for our team to run.",
-  name: "Founder",
-  company: "The ThermoLab",
+  quote: thermolab.quote,
+  name: thermolab.name,
+  company: "Fitness & Recovery · United Kingdom",
   initials: "TL",
 };
 
 function Star() {
   return (
-    <svg width="22" height="21" viewBox="0 0 22 21" aria-hidden="true">
+    <svg width="22" height="21" viewBox="0 0 22 21" aria-hidden="true" focusable="false">
+      <title>Star</title>
       <path
         d="M11 0.8l3.06 6.2 6.84 1-4.95 4.82 1.17 6.8L11 16.4l-6.12 3.22 1.17-6.8L1.1 8l6.84-1z"
         fill="currentColor"

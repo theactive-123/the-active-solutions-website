@@ -52,7 +52,7 @@ export function CurvedGallery() {
             style={{ "--i": i - (slides.length - 1) / 2 } as React.CSSProperties}
             aria-hidden={i === 0 || i === slides.length - 1 || undefined}
           >
-            <Image src={s.src} alt={i === 0 || i === slides.length - 1 ? "" : s.alt} fill sizes="(min-width: 1024px) 24vw, 60vw" className={styles.img} />
+            <Image src={s.src} alt={s.alt} fill sizes="(min-width: 1024px) 24vw, 60vw" className={styles.img} />
             {/* Project panels open their case study (edge duplicates stay decorative) */}
             {s.href && i > 0 && i < slides.length - 1 && (
               <Link href={s.href} className={styles.link} data-cursor="View">

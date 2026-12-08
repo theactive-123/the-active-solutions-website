@@ -15,6 +15,7 @@ import { Faq } from "@/components/sections/Faq";
 import { breadcrumbJsonLd, pageMetadata, serviceJsonLd } from "@/lib/seo";
 import styles from "./page.module.css";
 import { Testimonials } from "@/components/sections/Testimonials";
+import { decorativeAlt } from "@/lib/decorative-alt";
 
 const PATH = "/services/ecommerce-marketing";
 const DESCRIPTION =
@@ -280,7 +281,7 @@ export default function EcommerceMarketingPage() {
         primary={{ label: "Discuss Your Growth Strategy", href: "/contact" }}
         visual={
           <TiltVisual className="figma-crop">
-            <Image src="/images/marketing/orb-cta.png" alt="" width={580} height={580} sizes="(min-width: 1024px) 30vw, 70vw" />
+            <Image src="/images/marketing/orb-cta.png" alt={decorativeAlt("/images/marketing/orb-cta.png")} width={580} height={580} sizes="(min-width: 1024px) 30vw, 70vw" />
           </TiltVisual>
         }
       />

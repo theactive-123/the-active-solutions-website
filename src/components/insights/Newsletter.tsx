@@ -3,6 +3,7 @@ import { Glow } from "@/components/motion/Glow";
 import { TiltVisual } from "@/components/motion/TiltVisual";
 import { NewsletterForm } from "./NewsletterForm";
 import styles from "./Newsletter.module.css";
+import { decorativeAlt } from "@/lib/decorative-alt";
 
 /** "[ STAY IN THE LOOP ] Get new insights in your inbox." — dark signup band with the orb. */
 export function Newsletter() {
@@ -22,7 +23,7 @@ export function Newsletter() {
           </div>
         </div>
         <TiltVisual className={`${styles.visual} figma-crop`}>
-          <Image src="/images/insights/orb-3d.png" alt="" width={600} height={600} sizes="(min-width: 1024px) 30vw, 60vw" />
+          <Image src="/images/insights/orb-3d.png" alt={decorativeAlt("/images/insights/orb-3d.png")} width={600} height={600} sizes="(min-width: 1024px) 30vw, 60vw" />
         </TiltVisual>
       </div>
     </section>

@@ -13,6 +13,7 @@ import { JsonLd } from "@/components/JsonLd";
 import styles from "@/components/white-label/WhiteLabel.module.css";
 import { breadcrumbJsonLd, pageMetadata, serviceJsonLd } from "@/lib/seo";
 import { Testimonials } from "@/components/sections/Testimonials";
+import { decorativeAlt } from "@/lib/decorative-alt";
 
 const PATH = "/services/white-label-shopify";
 const DESCRIPTION =
@@ -249,7 +250,7 @@ export default function WhiteLabelShopifyPage() {
         secondary={{ label: "Schedule a meeting", href: "/contact/schedule" }}
         visual={
           <TiltVisual className="figma-crop">
-            <Image src="/images/white-label/atom-3d.png" alt="" width={700} height={620} sizes="(min-width: 1024px) 30vw, 80vw" />
+            <Image src="/images/white-label/atom-3d.png" alt={decorativeAlt("/images/white-label/atom-3d.png")} width={700} height={620} sizes="(min-width: 1024px) 30vw, 80vw" />
           </TiltVisual>
         }
       />

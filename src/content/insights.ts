@@ -65,7 +65,7 @@ const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "
 /** "2026-11-03" → "03 / Nov / 2026" (the design's date format). */
 export function formatInsightDate(iso: string) {
   const [y, m, d] = iso.split("-");
-  return `${d} / ${MONTHS[Number(m) - 1]} / ${y}`;
+  return `${Number(d)} ${MONTHS[Number(m) - 1]} ${y}`;
 }
 
 /** Up to `count` other articles: those sharing a category first, then the newest. */

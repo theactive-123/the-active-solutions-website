@@ -1,3 +1,4 @@
+import { testimonials } from "@/content/testimonials";
 import type { Project } from "@/content/work";
 import styles from "./CaseNumbers.module.css";
 
@@ -9,6 +10,8 @@ import styles from "./CaseNumbers.module.css";
  */
 export function CaseNumbers({ project }: { project: Project }) {
   const results = project.results?.length ? project.results : null;
+  // The client's approved quote (src/content/testimonials.ts), shown under the numbers.
+  const quote = testimonials.find((t) => t.approved && t.project === project.slug);
   const weeks = project.timeline.match(/\d+/)?.[0];
   const items = results ?? [
     ...(weeks ? [{ value: weeks, label: `Weeks from kickoff to launch` }] : []),
@@ -29,13 +32,14 @@ export function CaseNumbers({ project }: { project: Project }) {
             </div>
           ))}
         </dl>
-        {project.testimonial && (
+        {quote && (
           <figure className={styles.quote}>
             <blockquote>
-              <p>&ldquo;{project.testimonial.quote}&rdquo;</p>
+              <p>&ldquo;{quote.quote}&rdquo;</p>
             </blockquote>
             <figcaption>
-              <b>{project.testimonial.name}</b>, {project.testimonial.role}
+              <b>{quote.name}</b>
+              {quote.role && `, ${quote.role}`}
             </figcaption>
           </figure>
         )}

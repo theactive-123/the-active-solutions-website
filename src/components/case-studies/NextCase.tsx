@@ -13,7 +13,8 @@ export function NextCase({ project }: { project: Project }) {
           <span className={styles.row}>
             <span className={styles.name}>{project.name}</span>
             <span className={styles.go} aria-hidden="true">
-              <svg width="28" height="28" viewBox="0 0 22 22">
+              <svg width="28" height="28" viewBox="0 0 22 22" aria-hidden="true" focusable="false">
+                <title>Arrow</title>
                 <path d="M5 17L17 5M8 5h9v9" stroke="currentColor" strokeWidth="1.6" fill="none" />
               </svg>
             </span>

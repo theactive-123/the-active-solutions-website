@@ -15,6 +15,7 @@ import { Faq } from "@/components/sections/Faq";
 import styles from "@/components/partners/Partners.module.css";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+import { decorativeAlt } from "@/lib/decorative-alt";
 
 export const metadata = pageMetadata({
   title: "Agency Partnerships & White-Label Delivery",
@@ -243,7 +244,7 @@ export default function PartnersPage() {
         secondary={{ label: "Discuss a Project", href: "/contact" }}
         visual={
           <TiltVisual className="figma-crop">
-            <Image src="/images/partners/infinity-3d.png" alt="" width={730} height={545} sizes="(min-width: 1024px) 30vw, 80vw" />
+            <Image src="/images/partners/infinity-3d.png" alt={decorativeAlt("/images/partners/infinity-3d.png")} width={730} height={545} sizes="(min-width: 1024px) 30vw, 80vw" />
           </TiltVisual>
         }
       />

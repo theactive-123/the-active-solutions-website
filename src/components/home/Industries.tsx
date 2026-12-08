@@ -27,7 +27,8 @@ export function Industries() {
           {INDUSTRIES.map((ind, i) => (
             <li key={ind.name} className={styles.tile}>
               <span className={styles.num}>{String(i + 1).padStart(2, "0")}</span>
-              <svg className={styles.arrow} width="38" height="10" viewBox="0 0 38 10" aria-hidden="true">
+              <svg className={styles.arrow} width="38" height="10" viewBox="0 0 38 10" aria-hidden="true" focusable="false">
+                <title>Arrow</title>
                 <path d="M0 5h36M32 1l4 4-4 4" stroke="currentColor" fill="none" strokeWidth="1.2" />
               </svg>
               <h3 className={styles.name}>{ind.name}</h3>

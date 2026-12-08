@@ -2,6 +2,7 @@ import Image from "next/image";
 import { Glow } from "@/components/motion/Glow";
 import { TiltVisual } from "@/components/motion/TiltVisual";
 import styles from "./InsightsHero.module.css";
+import { decorativeAlt } from "@/lib/decorative-alt";
 
 /** Renders "Is *Shopify Plus* Right for You?" with the starred part as the red serif accent. */
 export function accented(text: string) {
@@ -36,7 +37,7 @@ export function InsightsHero({ title, before, children, tagline, visual, titleCl
           {children}
         </div>
         <TiltVisual className={`${styles.visual} figma-crop`}>
-          <Image src={visual.src} alt="" width={visual.width} height={visual.height} loading="eager" fetchPriority="high" sizes="(min-width: 1024px) 30vw, 60vw" />
+          <Image src={visual.src} alt={decorativeAlt(visual.src)} width={visual.width} height={visual.height} loading="eager" fetchPriority="high" sizes="(min-width: 1024px) 30vw, 60vw" />
         </TiltVisual>
       </div>
       <div className={`container ${styles.bottom}`}>

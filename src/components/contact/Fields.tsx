@@ -33,7 +33,8 @@ function Shell({ id, label, error, hint, required, className, children }: Base &
       )}
       {error && (
         <p id={`${id}-error`} className={styles.error}>
-          <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false">
+            <title>Error</title>
             <circle cx="7" cy="7" r="7" fill="currentColor" />
             <path d="M7 3.5v4M7 9.6v.4" stroke="#fff" strokeWidth="1.6" strokeLinecap="round" />
           </svg>
@@ -102,7 +103,8 @@ export function SelectField({
           </option>
         ))}
       </select>
-      <svg className={styles.caret} width="14" height="8" viewBox="0 0 14 8" aria-hidden="true">
+      <svg className={styles.caret} width="14" height="8" viewBox="0 0 14 8" aria-hidden="true" focusable="false">
+        <title>Dropdown arrow</title>
         <path d="M1 1l6 6 6-6" stroke="currentColor" strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
     </Shell>
@@ -130,7 +132,8 @@ export function Honeypot({ value, onChange }: { value: string; onChange: (v: str
 /** Animated check used by the success states. */
 export function SuccessMark() {
   return (
-    <svg className={styles.mark} width="84" height="84" viewBox="0 0 84 84" aria-hidden="true">
+    <svg className={styles.mark} width="84" height="84" viewBox="0 0 84 84" aria-hidden="true" focusable="false">
+      <title>Success</title>
       <circle className={styles.markRing} cx="42" cy="42" r="39" fill="none" stroke="currentColor" strokeWidth="3" pathLength={1} />
       <circle className={styles.markFill} cx="42" cy="42" r="32" fill="currentColor" />
       <path className={styles.markTick} d="M28 43l9.5 9.5L57 33" fill="none" stroke="#fff" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" pathLength={1} />

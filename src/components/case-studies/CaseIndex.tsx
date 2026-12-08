@@ -72,7 +72,8 @@ export function CaseIndex({ projects }: { projects: Project[] }) {
                 <Image src={p.image} alt={`${p.name} Shopify store home page`} fill sizes="160px" />
               </span>
               <span className={styles.go} aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 22 22">
+                <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" focusable="false">
+                  <title>Arrow</title>
                   <path d="M5 17L17 5M8 5h9v9" stroke="currentColor" strokeWidth="1.6" fill="none" />
                 </svg>
               </span>

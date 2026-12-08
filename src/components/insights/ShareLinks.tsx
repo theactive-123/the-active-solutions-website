@@ -74,11 +74,13 @@ export function ShareLinks({ url, title }: { url: string; title: string }) {
         <li>
           <button type="button" className={`${styles.shareBtn} ${copied === "copied" ? styles.shareDone : ""}`} onClick={copy} aria-label="Copy link to this article">
             {copied === "copied" ? (
-              <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                <title>Copied</title>
                 <path d="M3 8.5 6.5 12 13 4.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             ) : (
-              <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                <title>Link</title>
                 <path
                   d="M6.8 9.2a3 3 0 0 0 4.2 0l2.2-2.2a3 3 0 0 0-4.2-4.2l-.9.9M9.2 6.8a3 3 0 0 0-4.2 0L2.8 9a3 3 0 0 0 4.2 4.2l.9-.9"
                   fill="none"

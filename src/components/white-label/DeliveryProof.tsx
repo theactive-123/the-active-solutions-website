@@ -83,8 +83,8 @@ export function DeliveryProof() {
                     width="26"
                     height="26"
                     viewBox="0 0 26 26"
-                    aria-hidden="true"
-                  >
+                    aria-hidden="true" focusable="false">
+                    <title>Checkmark</title>
                     <circle
                       cx="13"
                       cy="13"

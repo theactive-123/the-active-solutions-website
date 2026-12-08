@@ -3,6 +3,7 @@ import { Glow } from "@/components/motion/Glow";
 import { TiltVisual } from "@/components/motion/TiltVisual";
 import { Button } from "@/components/ui/Button";
 import styles from "./PageHero.module.css";
+import { decorativeAlt } from "@/lib/decorative-alt";
 
 type Action = { label: string; href: string };
 
@@ -48,7 +49,7 @@ export function PageHero({ title, text, primary, secondary, tagline, visual, chi
         </div>
         {visual && (
           <TiltVisual className={[styles.visual, visual.className].filter(Boolean).join(" ")}>
-            <Image src={visual.src} alt="" width={visual.width} height={visual.height} loading="eager" fetchPriority="high" sizes="(min-width: 1024px) 30vw, 60vw" />
+            <Image src={visual.src} alt={decorativeAlt(visual.src)} width={visual.width} height={visual.height} loading="eager" fetchPriority="high" sizes="(min-width: 1024px) 30vw, 60vw" />
           </TiltVisual>
         )}
       </div>

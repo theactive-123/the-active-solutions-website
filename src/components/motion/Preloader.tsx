@@ -240,7 +240,8 @@ export function Preloader() {
 
         <div className={styles.center}>
           <div className={styles.mark} data-pl-mark>
-            <svg className={styles.ring} viewBox="0 0 120 120">
+            <svg className={styles.ring} viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+              <title>Loading progress</title>
               <circle cx="60" cy="60" r="52" className={styles.track} />
               <circle cx="60" cy="60" r="52" className={styles.progress} data-pl-ring strokeDasharray={RING} strokeDashoffset={RING} />
             </svg>

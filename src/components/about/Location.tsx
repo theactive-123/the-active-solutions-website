@@ -31,7 +31,8 @@ export function Location() {
             <span className={styles.pin} aria-hidden="true" />
             <span className={styles.open}>
               Open in Google Maps <span className="sr-only">(opens in a new tab)</span>
-              <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+              <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
+                <title>External link</title>
                 <path d="M2 10 10 2M4 2h6v6" stroke="currentColor" strokeWidth="1.4" fill="none" />
               </svg>
             </span>

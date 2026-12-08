@@ -10,7 +10,8 @@ type AsButton = Common & { href?: undefined } & Omit<ComponentProps<"button">, "
 
 export function Arrow({ className }: { className?: string }) {
   return (
-    <svg className={className} width="72" height="10" viewBox="0 0 72 10" fill="none" aria-hidden="true">
+    <svg className={className} width="72" height="10" viewBox="0 0 72 10" fill="none" aria-hidden="true" focusable="false">
+      <title>Arrow</title>
       <path d="M0 5h70M66 1l4 4-4 4" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
