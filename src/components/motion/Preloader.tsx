@@ -245,7 +245,7 @@ export function Preloader() {
               <circle cx="60" cy="60" r="52" className={styles.track} />
               <circle cx="60" cy="60" r="52" className={styles.progress} data-pl-ring strokeDasharray={RING} strokeDashoffset={RING} />
             </svg>
-            <Image src="/images/brand/logo-mark.png" alt="The Active Solutions logo" width={78} height={72} loading="eager" fetchPriority="high" className={styles.logo} />
+            <Image src="/images/brand/logo-mark.png" alt="The Active Solutions logo" width={78} height={72} loading="eager" className={styles.logo} />
           </div>
         </div>
 

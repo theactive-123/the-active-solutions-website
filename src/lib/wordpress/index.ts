@@ -8,7 +8,7 @@ import { decodeEntities, htmlToText, prepareArticleHtml } from "./html";
 export const WORDPRESS_TAG = "wordpress";
 
 type WpTerm = { id: number; name: string; slug: string; taxonomy: string };
-type WpAuthor = { name?: string; description?: string; link?: string; avatar_urls?: Record<string, string> };
+type WpAuthor = { name?: string; description?: string; url?: string; avatar_urls?: Record<string, string> };
 type WpPost = {
   slug: string;
   date: string;
@@ -55,7 +55,7 @@ function mapAuthor(raw?: WpAuthor): InsightAuthor {
     .split(/\r?\n\s*\r?\n/)
     .map((p) => htmlToText(p))
     .filter(Boolean);
-  return { name, role: member?.role ?? "", bio, photo: wpAvatar(raw) ?? member?.photo, profileUrl: raw?.link || undefined };
+  return { name, role: member?.role ?? "", bio, photo: wpAvatar(raw) ?? member?.photo, profileUrl: raw?.url || undefined };
 }
 
 /**

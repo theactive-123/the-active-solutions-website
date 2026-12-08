@@ -89,7 +89,7 @@ async function InsightArticle({ params }: { params: PageProps<"/insights/[slug]"
     articleSection: article.category,
     timeRequired: `PT${article.readingMinutes}M`,
     inLanguage: "en",
-    // Author from the WordPress profile: name, bio, picture and the author page on the blog.
+    // Author from the WordPress profile: name, bio, picture and their Website field (e.g. LinkedIn).
     author: article.author.team
       ? { "@type": "Organization", "@id": `${site.url}/#organization`, name: site.name }
       : {

@@ -40,7 +40,8 @@ export function HomeHero() {
                 alt="The Active Solutions 3D logo"
                 width={514}
                 height={520}
-                loading="eager"
+                // The page's largest image on every screen: preload it from <head> (Next 16).
+                preload
                 fetchPriority="high"
                 sizes="(min-width: 1024px) 27vw, 60vw"
               />

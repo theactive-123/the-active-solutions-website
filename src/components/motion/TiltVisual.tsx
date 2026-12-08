@@ -27,8 +27,11 @@ export function TiltVisual({ children, className, float = true }: { children: Re
       // the image is already covered, so it stays opaque there: it paints (and loads) as early as
       // possible instead of waiting for the curtain, and the scale/rotate entrance still plays.
       const pending = introPending();
+      // On phones and tablets the object is the page's largest paint (LCP): it stays opaque so it
+      // counts as soon as it loads, instead of after this script runs; the scale/rise still plays.
+      const small = !window.matchMedia("(min-width: 1024px)").matches;
       const enter = gsap.from(body, {
-        ...(pending ? {} : { opacity: 0 }),
+        ...(pending || small ? {} : { opacity: 0 }),
         scale: 0.82,
         rotate: -8,
         y: 40,

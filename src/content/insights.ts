@@ -13,7 +13,7 @@ export type InsightAuthor = {
   bio: string[];
   /** WordPress profile picture when one is set, else the team photo on this site, else none. */
   photo?: string;
-  /** Author archive on the blog, used as sameAs in the BlogPosting schema. */
+  /** The Website field of the WordPress profile (e.g. LinkedIn), used as sameAs in the BlogPosting schema. */
   profileUrl?: string;
   /** Posted from a login-style account ("admin"): credited to the company instead of a person. */
   team?: boolean;
