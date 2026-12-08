@@ -75,6 +75,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: motionBoot }} />
+        {/* Open the connection to Google's tag host early; the tag itself still loads when idle. */}
+        <link rel="preconnect" href="https://www.googletagmanager.com" />
         {/* Google tag (gtag.js): the queue and config run first; the library itself loads once the
             page is idle (see <Script> below), and replays everything queued in dataLayer. */}
         <script

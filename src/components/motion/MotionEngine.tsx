@@ -227,15 +227,30 @@ export function MotionEngine() {
       });
     });
 
-    // Recalculate trigger positions once images and fonts have settled.
+    // Recalculate trigger positions once images and fonts have settled: one pass, after both
+    // the page load and the web fonts, when the browser is idle (at most 600 ms later). Each
+    // refresh re-measures every trigger, so running it on load, on fonts and on a timer forced
+    // three full layout passes during start-up.
     // Sort first: pinned sections (e.g. Process) add height, so triggers must be measured top-down.
+    let disposed = false;
+    let idleId = 0;
+    let t = 0;
     const refresh = () => {
+      if (disposed) return;
       ScrollTrigger.sort();
       ScrollTrigger.refresh();
     };
-    window.addEventListener("load", refresh);
-    document.fonts?.ready.then(refresh);
-    const t = window.setTimeout(refresh, 600);
+    const scheduleRefresh = () => {
+      if (disposed) return;
+      // Safari has no requestIdleCallback: fall back to a short timer.
+      if (typeof window.requestIdleCallback === "function") idleId = window.requestIdleCallback(refresh, { timeout: 600 });
+      else t = window.setTimeout(refresh, 200);
+    };
+    const pageLoaded =
+      document.readyState === "complete"
+        ? Promise.resolve()
+        : new Promise<void>((resolve) => window.addEventListener("load", () => resolve(), { once: true }));
+    Promise.all([pageLoaded, document.fonts?.ready]).then(scheduleRefresh, scheduleRefresh);
 
     cleanups.push(
       whenIntro(() => {
@@ -246,9 +261,10 @@ export function MotionEngine() {
     );
 
     return () => {
+      disposed = true;
       io.disconnect();
       window.clearTimeout(t);
-      window.removeEventListener("load", refresh);
+      if (idleId) window.cancelIdleCallback?.(idleId);
       // Revert tweens first: reverting a counter tween re-renders it at 0, so restore text afterwards.
       ctx.revert();
       splits.forEach((s) => s.revert());
