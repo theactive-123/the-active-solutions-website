@@ -14,6 +14,7 @@ import { ReportingDashboard } from "@/components/marketing/ReportingDashboard";
 import { Faq } from "@/components/sections/Faq";
 import { breadcrumbJsonLd, pageMetadata, serviceJsonLd } from "@/lib/seo";
 import styles from "./page.module.css";
+import { Testimonials } from "@/components/sections/Testimonials";
 
 const PATH = "/services/ecommerce-marketing";
 const DESCRIPTION =
@@ -257,6 +258,7 @@ export default function EcommerceMarketingPage() {
         </div>
       </section>
 
+      <Testimonials page="ecommerce-marketing" limit={2} />
       <Faq
         items={FAQS}
         title={

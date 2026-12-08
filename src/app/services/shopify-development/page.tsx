@@ -15,6 +15,7 @@ import { ShopifyCube } from "@/components/shopify-development/ShopifyCube";
 import cube from "@/components/shopify-development/ShopifyCube.module.css";
 import { breadcrumbJsonLd, pageMetadata, serviceJsonLd } from "@/lib/seo";
 import styles from "./page.module.css";
+import { Testimonials } from "@/components/sections/Testimonials";
 
 const PATH = "/services/shopify-development";
 const DESCRIPTION =
@@ -271,6 +272,7 @@ export default function ShopifyDevelopmentPage() {
         </div>
       </section>
 
+      <Testimonials page="shopify-development" limit={2} />
       <Faq items={FAQS} />
 
       <CtaBanner

@@ -12,6 +12,7 @@ import { Faq } from "@/components/sections/Faq";
 import { CroFunnel } from "@/components/cro/CroFunnel";
 import { breadcrumbJsonLd, pageMetadata, serviceJsonLd } from "@/lib/seo";
 import styles from "./page.module.css";
+import { Testimonials } from "@/components/sections/Testimonials";
 
 const PATH = "/services/conversion-rate-optimization";
 const DESCRIPTION =
@@ -258,6 +259,7 @@ export default function ConversionRateOptimizationPage() {
         </div>
       </section>
 
+      <Testimonials page="conversion-rate-optimization" limit={2} />
       <Faq items={FAQS} title={<>CRO <em>questions?</em></>} text="Straight answers before you reach out." />
 
       <CtaBanner

@@ -60,6 +60,8 @@ export const organizationJsonLd = {
     postalCode: site.address.postalCode,
     addressCountry: site.address.country,
   },
+  // Official social profiles: lets Google tie the website and these profiles to one business.
+  sameAs: site.socials.map((s) => s.url),
   areaServed: ["US", "GB", "AE", "SA", "PK"],
   knowsAbout: ["Shopify development", "Shopify Plus", "Conversion rate optimization", "Ecommerce marketing", "Klaviyo", "Paid media"],
 };

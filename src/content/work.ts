@@ -46,6 +46,9 @@ export type Project = {
   outcomes: string[];
   /** Brand accent used for glows and highlights. */
   accent: string;
+  /** Client-approved results (2-3 real numbers, e.g. { value: "2.1%", label: "Conversion rate, up from 1.2%" }).
+   *  When set, the box under the case study hero shows these as "Results" instead of the
+   *  delivery facts. Only add numbers the client has confirmed. */
   results?: { value: string; label: string }[];
   testimonial?: { quote: string; name: string; role: string };
 };

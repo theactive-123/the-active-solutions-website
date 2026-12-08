@@ -12,6 +12,7 @@ import { DeliveryProof } from "@/components/white-label/DeliveryProof";
 import { JsonLd } from "@/components/JsonLd";
 import styles from "@/components/white-label/WhiteLabel.module.css";
 import { breadcrumbJsonLd, pageMetadata, serviceJsonLd } from "@/lib/seo";
+import { Testimonials } from "@/components/sections/Testimonials";
 
 const PATH = "/services/white-label-shopify";
 const DESCRIPTION =
@@ -234,6 +235,7 @@ export default function WhiteLabelShopifyPage() {
 
       <DeliveryProof />
 
+      <Testimonials page="white-label-shopify" limit={2} />
       <Faq items={FAQS} />
 
       <CtaBanner

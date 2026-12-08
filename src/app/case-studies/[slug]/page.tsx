@@ -16,6 +16,7 @@ import { caseStudyPath, getProject, nextProject, projects } from "@/content/work
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { services, site } from "@/lib/site";
 import styles from "./page.module.css";
+import { CaseNumbers } from "@/components/case-studies/CaseNumbers";
 
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
@@ -82,6 +83,7 @@ async function CaseStudy({ params }: { params: PageProps<"/case-studies/[slug]">
   return (
     <>
       <CaseHero project={project} />
+      <CaseNumbers project={project} />
 
       <section className="section theme-paper" aria-labelledby="challenge-title">
         <div className="container">

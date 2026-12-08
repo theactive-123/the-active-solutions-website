@@ -14,6 +14,7 @@ import { Faq } from "@/components/sections/Faq";
 import { CtaBanner } from "@/components/sections/CtaBanner";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { pageMetadata } from "@/lib/seo";
+import { Testimonials } from "@/components/sections/Testimonials";
 
 export const metadata: Metadata = {
   ...pageMetadata({
@@ -102,6 +103,7 @@ export default function HomePage() {
       <Industries />
       <Agencies />
       <NeedBuilder />
+      <Testimonials page="home" />
       <Faq items={FAQS} />
       <CtaBanner
         title={

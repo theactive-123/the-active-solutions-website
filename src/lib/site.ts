@@ -7,6 +7,11 @@ export const site = {
   // The email address is intentionally not here (this config is bundled into client code):
   // see lib/contact-email.ts and <Email /> (click to reveal).
   phone: { display: "+92 314 1047322", tel: "+923141047322" },
+  /** Official social profiles (used in the business schema's sameAs). */
+  socials: [
+    { name: "Facebook", url: "https://www.facebook.com/theactivesolutions/" },
+    { name: "Instagram", url: "https://www.instagram.com/theactivesolutions/" },
+  ],
   locale: "en_US",
   address: {
     street: "Office-403, AG Trade Center, Block 14 Gulistan-e-Johar",
