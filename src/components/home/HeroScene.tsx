@@ -6,7 +6,7 @@ import { gsap, isFinePointer, prefersReducedMotion } from "@/components/motion/g
 import { whenIntro } from "@/components/motion/intro";
 import styles from "./HomeHero.module.css";
 
-type ThreeModule = typeof Three;
+type ThreeModule = typeof import("@/components/motion/three-lite");
 type Scene = { destroy: () => void };
 
 /**
@@ -45,7 +45,7 @@ export function HeroScene() {
       return () => stopWaiting();
     }
 
-    import("three")
+    import("@/components/motion/three-lite")
       .then(async (THREE) => {
         await document.fonts?.ready;
         if (cancelled) return;

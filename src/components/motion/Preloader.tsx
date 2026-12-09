@@ -102,7 +102,7 @@ export function Preloader() {
     // three.js particle logo (loaded on demand). Until it is ready, the ring + mark show progress.
     let scene: PreloaderScene | null = null;
     if (!reduced && large) {
-      import("three")
+      import("./three-lite")
         .then((THREE) => createPreloaderScene(THREE, canvas))
         .then((s) => {
           if (!s) return;

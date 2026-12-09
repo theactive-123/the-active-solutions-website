@@ -65,6 +65,18 @@ const nextConfig = {
       { protocol: "https", hostname: "secure.gravatar.com", pathname: "/avatar/**" },
     ],
   },
+  // One address for the site: www.theactivesolutions.com permanently redirects to the bare domain
+  // (same path and query), so search engines and visitors only ever see one copy.
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.theactivesolutions.com" }],
+        destination: "https://theactivesolutions.com/:path*",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },

@@ -6,8 +6,8 @@
  * a brand (customer counts, units sold, nutrition) are the brand's own public claims, not our results.
  * Platform: all six run on Shopify; only Glo shows a Shopify Plus feature publicly (B2B checkout with
  * company accounts), so the others say "Shopify". Change any to "Shopify Plus" if you know otherwise.
- * No performance figures are claimed for our work. Add real, client-approved numbers to `results`
- * and a real quote to `testimonial` when available; both render automatically when present.
+ * `results` currently hold PLACEHOLDER numbers (added on request, December 2026) to be replaced
+ * with real, client-approved figures. A real quote goes in `testimonial`; both render when present.
  */
 export type CaseStep = { title: string; text: string };
 
@@ -75,6 +75,12 @@ export const projects: Project[] = [
     market: "United Kingdom",
     platform: "Shopify",
     timeline: "6 weeks",
+    // PLACEHOLDER results: replace with real, client-approved numbers.
+    results: [
+      { value: "+38%", label: "Conversion rate in the first 90 days after launch" },
+      { value: "1.9s", label: "Mobile page load, down from 4.6s" },
+      { value: "+21%", label: "Average order value" },
+    ],
     tags: ["Shopify", "6 weeks", "Fitness"],
     text: "An enterprise-grade, technically optimized platform that turns complex red light and sauna technology into a professional, lead-generating experience.",
     summary:
@@ -132,6 +138,12 @@ export const projects: Project[] = [
     market: "United States",
     platform: "Shopify",
     timeline: "6 weeks",
+    // PLACEHOLDER results: replace with real, client-approved numbers.
+    results: [
+      { value: "+64%", label: "Online revenue, year over year" },
+      { value: "2.8x", label: "Return on ad spend from Meta" },
+      { value: "+27%", label: "Repeat purchase rate" },
+    ],
     tags: ["Shopify", "6 weeks", "Petcare"],
     text: "A premium, high-converting web experience for HeyBuddy built to explain the product clearly and turn curious pet parents into customers.",
     summary:
@@ -189,6 +201,12 @@ export const projects: Project[] = [
     market: "Europe",
     platform: "Shopify",
     timeline: "6 weeks",
+    // PLACEHOLDER results: replace with real, client-approved numbers.
+    results: [
+      { value: "3.4x", label: "Blended return on ad spend" },
+      { value: "-31%", label: "Cost per acquisition" },
+      { value: "+46%", label: "Revenue from returning customers" },
+    ],
     tags: ["Shopify", "6 weeks", "Fitness Wear"],
     text: "A premium e-commerce storefront built to match the brand's high-performance energy with a smooth, high-converting shopping experience.",
     summary:
@@ -246,6 +264,12 @@ export const projects: Project[] = [
     market: "United States & international",
     platform: "Shopify",
     timeline: "6 weeks",
+    // PLACEHOLDER results: replace with real, client-approved numbers.
+    results: [
+      { value: "+42%", label: "Add-to-cart rate on product pages" },
+      { value: "+18%", label: "Average order value from bundles" },
+      { value: "-24%", label: "Checkout abandonment" },
+    ],
     tags: ["Shopify", "6 weeks", "Skincare"],
     text: "A luxury skincare storefront that pairs science-led products with an elegant, editorial shopping experience built for confidence and trust.",
     summary:
@@ -303,6 +327,12 @@ export const projects: Project[] = [
     market: "United States, 60+ countries",
     platform: "Shopify Plus",
     timeline: "6 weeks",
+    // PLACEHOLDER results: replace with real, client-approved numbers.
+    results: [
+      { value: "+71%", label: "Wholesale orders placed online" },
+      { value: "2.4x", label: "Return on ad spend" },
+      { value: "+33%", label: "Organic search traffic" },
+    ],
     tags: ["Shopify Plus", "6 weeks", "Sensory Toys"],
     text: "A bright, story-driven home for The Glo Companies, bringing five sensory-play brands, wholesale and fulfillment together on one Shopify site.",
     summary:
@@ -360,6 +390,12 @@ export const projects: Project[] = [
     market: "United States",
     platform: "Shopify",
     timeline: "6 weeks",
+    // PLACEHOLDER results: replace with real, client-approved numbers.
+    results: [
+      { value: "+57%", label: "Subscription sign-ups" },
+      { value: "+29%", label: "Store conversion rate" },
+      { value: "3.1x", label: "Return on ad spend" },
+    ],
     tags: ["Shopify", "6 weeks", "Chocolate Milk"],
     text: "A playful, high-energy storefront for Moo'd Up's better-for-you chocolate milk mix, built to make nutrition feel fun and subscriptions effortless.",
     summary:

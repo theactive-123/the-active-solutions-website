@@ -1,6 +1,6 @@
 import type * as Three from "three";
 
-type ThreeModule = typeof Three;
+type ThreeModule = typeof import("./three-lite");
 
 export type PreloaderScene = {
   /** 0–1 loading progress: the particle sphere gathers into the 3D logo as it rises. */
