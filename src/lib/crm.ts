@@ -22,10 +22,22 @@ export async function sendCrmLead(
   submittedUrl?: unknown
 ): Promise<boolean> {
   let pageUrl: string | undefined;
-  try {
-    const referrer = typeof submittedUrl === "string" ? submittedUrl : request?.headers.get("referer");
-    if(referrer){const url=new URL(referrer);if(["https:","http:"].includes(url.protocol)&&url.origin===new URL(request!.url).origin&&!url.username&&!url.password){url.hash="";pageUrl=url.href;}}
-  } catch {}
+  if (request) {
+    // A reverse proxy may expose an internal origin in request.url.
+    const origin = request.headers.get("origin") || new URL(request.url).origin;
+    for (const candidate of [submittedUrl, request.headers.get("referer")]) {
+      if (typeof candidate !== "string") continue;
+      try {
+        const url = new URL(candidate);
+        if (!["https:", "http:"].includes(url.protocol) || url.origin !== origin || url.username || url.password) continue;
+        url.hash = "";
+        pageUrl = url.href;
+        break;
+      } catch {
+        // Try the browser referrer if the submitted URL was malformed.
+      }
+    }
+  }
   const { baseUrl, apiKey, baseUrlValid, apiKeyValid } = crmConfig();
   if (!baseUrlValid || !apiKeyValid) {
     console.error(`CRM delivery skipped: ${!baseUrlValid ? "CRM_BASE_URL is not a valid URL" : "CRM_SITE_API_KEY must be 64 hex characters"}.`);
@@ -47,7 +59,11 @@ export async function sendCrmLead(
         body: JSON.stringify({
           type: "form",
           source: `nextjs-${form}-form`,
-          data: { form_type: form, fields, ...(pageUrl ? {url:pageUrl} : {}) },
+          data: {
+            form_type: form,
+            fields: pageUrl ? { ...fields, page_url: pageUrl } : fields,
+            ...(pageUrl ? { url: pageUrl } : {}),
+          },
         }),
         cache: "no-store",
         signal: AbortSignal.timeout(10000),
