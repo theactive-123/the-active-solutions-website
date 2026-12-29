@@ -1,4 +1,5 @@
 import "server-only";
+import { visitorHeaders } from "./client-ip";
 
 type FormKind = "newsletter" | "contact" | "partner" | "schedule";
 
@@ -36,6 +37,9 @@ export async function sendCrmLead(
       {
         method: "POST",
         headers: {
+          // The visitor's real IP, browser and known location (Cloudflare/Vercel/Hostinger aware),
+          // so the CRM records the visitor and not this website's server.
+          ...(request ? visitorHeaders(request) : {}),
           "Content-Type": "application/json",
           "x-crm-api-key": apiKey,
         },
