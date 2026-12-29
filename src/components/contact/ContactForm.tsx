@@ -43,7 +43,7 @@ function matchServices(kind: Kind, needs: string[]) {
   return needs.map((n) => list.find((s) => s.toLowerCase() === n.trim().toLowerCase())).filter((s): s is string => !!s);
 }
 
-const EMPTY: Values = { name: "", email: "", company: "", website: "", budget: "", services: [], message: "", consent: false };
+const EMPTY: Values = { name: "", email: "", phone: "", company: "", website: "", budget: "", services: [], message: "", consent: false };
 
 /**
  * Project / partner enquiry form. `initialKind` + `initialNeeds` come from the URL
@@ -233,6 +233,20 @@ export function ContactForm({
           error={errors.email}
           onChange={(e) => update("email", e.target.value)}
           onBlur={() => blur("email")}
+        />
+        <TextField
+          id={id("phone")}
+          name="phone"
+          type="tel"
+          inputMode="tel"
+          label="Phone number"
+          required
+          autoComplete="tel"
+          placeholder="Phone number"
+          value={values.phone}
+          error={errors.phone}
+          onChange={(e) => update("phone", e.target.value)}
+          onBlur={() => blur("phone")}
         />
         <TextField
           id={id("company")}

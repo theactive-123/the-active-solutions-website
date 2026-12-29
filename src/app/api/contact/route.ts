@@ -184,6 +184,7 @@ export async function POST(req: Request) {
       rows = [
         ["Name", data.name],
         ["Email", data.email],
+        ["Phone", data.phone],
         [partner ? "Agency" : "Company / brand", data.company],
         [partner ? "Agency website" : "Store URL", normalizeUrl(data.website) || ""],
         ["Budget", data.budget],
@@ -210,6 +211,7 @@ export async function POST(req: Request) {
         ["ISO datetime", new Date(instant).toISOString()],
         ["Name", data.name],
         ["Email", data.email],
+        ["Phone", data.phone],
         ["Store URL", normalizeUrl(data.storeUrl) || ""],
         ["Notes", data.notes],
       ];
@@ -221,7 +223,7 @@ export async function POST(req: Request) {
     }
     case "newsletter": {
       const { data, errors } = validateNewsletter(body);
-      if (Object.keys(errors).length) return json({ ok: false, message: errors.email, errors }, 422);
+      if (Object.keys(errors).length) return json({ ok: false, message: errors.email ?? errors.phone, errors }, 422);
       crmForm = "newsletter";
       crmFields = { ...data };
       subject = oneLine(`Newsletter signup: ${data.email}`);
@@ -229,6 +231,7 @@ export async function POST(req: Request) {
       title = "New newsletter signup";
       rows = [
         ["Email", data.email],
+        ["Phone", data.phone],
         ["Name", data.name],
         ["Signed up from", data.source],
       ];
@@ -245,7 +248,7 @@ export async function POST(req: Request) {
     return json({ ok: false, code: "not_configured", message: UNAVAILABLE }, 503);
   }
 
-  const saved = await sendCrmLead(crmForm, crmFields, req);
+  const saved = await sendCrmLead(crmForm, crmFields, req, body.pageUrl);
   if (!saved) {
     return json({ ok: false, message: "We couldn't save your submission just now. Please try again in a moment." }, 502);
   }

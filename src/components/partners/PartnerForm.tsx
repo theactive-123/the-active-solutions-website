@@ -36,6 +36,7 @@ export function PartnerForm({ emailCode }: { emailCode: string }) {
       type: "contact",
       kind: "partner",
       name: get("name"),
+      phone: get("phone"),
       email: get("email"),
       company: get("agency"),
       website: get("website"),
@@ -50,7 +51,7 @@ export function PartnerForm({ emailCode }: { emailCode: string }) {
     } else if (res.status === 503) {
       const body = [
         `Name: ${get("name")}`,
-        `Work email: ${get("email")}`,
+        `Phone: ${get("phone")} | Work email: ${get("email")}`,
         `Agency: ${get("agency") || "-"}`,
         `Website: ${get("website") || "-"}`,
         `Services: ${services.join(", ") || "-"}`,
@@ -73,6 +74,8 @@ export function PartnerForm({ emailCode }: { emailCode: string }) {
           <input id={`${id}-name`} name="name" type="text" autoComplete="name" placeholder="Full name" required />
         </div>
         <div className={styles.field}>
+          <label htmlFor={`${id}-phone`}>Phone number</label>
+          <input id={`${id}-phone`} name="phone" type="tel" autoComplete="tel" required />
           <label htmlFor={`${id}-email`}>Work email</label>
           <input id={`${id}-email`} name="email" type="email" autoComplete="email" placeholder="name@agency.com" required />
         </div>

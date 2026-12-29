@@ -18,11 +18,12 @@ export function crmConfig() {
 export async function sendCrmLead(
   form: FormKind,
   fields: Record<string, unknown>,
-  request?: Request
+  request?: Request,
+  submittedUrl?: unknown
 ): Promise<boolean> {
   let pageUrl: string | undefined;
   try {
-    const referrer=request?.headers.get("referer");
+    const referrer = typeof submittedUrl === "string" ? submittedUrl : request?.headers.get("referer");
     if(referrer){const url=new URL(referrer);if(["https:","http:"].includes(url.protocol)&&url.origin===new URL(request!.url).origin&&!url.username&&!url.password){url.hash="";pageUrl=url.href;}}
   } catch {}
   const { baseUrl, apiKey, baseUrlValid, apiKeyValid } = crmConfig();

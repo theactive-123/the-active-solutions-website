@@ -1,7 +1,8 @@
-"use client";
+﻿"use client";
 
 import { useId, useRef, useState } from "react";
 import { Button } from "@/components/ui/Button";
+import { phoneError } from "@/components/contact/validation";
 import styles from "./Newsletter.module.css";
 
 type Status = { kind: "idle" | "sending" | "success" | "error"; message?: string };
@@ -26,11 +27,14 @@ export function NewsletterForm() {
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (status.kind === "sending") return;
-    const err = validate(email);
-    setFieldError(err);
+    const phoneInput = e.currentTarget.elements.namedItem("phone") as HTMLInputElement;
+    const phone = phoneInput.value.trim();
+    const err = validate(email) || phoneError(phone);
+    setFieldError(err ?? null);
     if (err) {
       setStatus({ kind: "idle" });
-      inputRef.current?.focus();
+      if (validate(email)) inputRef.current?.focus();
+      else phoneInput.focus();
       return;
     }
     setStatus({ kind: "sending" });
@@ -38,11 +42,12 @@ export function NewsletterForm() {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ type: "newsletter", email: email.trim() }),
+        body: JSON.stringify({ type: "newsletter", email: email.trim(), phone, pageUrl: window.location.href }),
       });
       const data = (await res.json().catch(() => null)) as { ok?: boolean; message?: string } | null;
       if (res.ok && data?.ok !== false) {
         setStatus({ kind: "success", message: data?.message || "Thanks for subscribing. New articles will arrive in your inbox." });
+        phoneInput.value = "";
         setEmail("");
         return;
       }
@@ -91,6 +96,10 @@ export function NewsletterForm() {
             aria-describedby={fieldError ? errorId : undefined}
             disabled={status.kind === "sending"}
           />
+        </div>
+        <div className={styles.field}>
+          <input name="phone" type="tel" aria-label="Phone number" required autoComplete="tel"
+            className={styles.input} placeholder="Phone number" disabled={status.kind === "sending"} />
         </div>
         <Button type="submit" disabled={status.kind === "sending"} aria-busy={status.kind === "sending"}>
           {status.kind === "sending" ? "Subscribing…" : "Subscribe"}

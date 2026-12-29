@@ -51,6 +51,12 @@ const EMAIL_RE = /^[^\s@<>()[\],;:"]+@[^\s@<>()[\],;:"]+\.[^\s@<>()[\],;:"]{2,}$
 
 const str = (v: unknown, max = 5000) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 
+export function phoneError(phone: string) {
+  if (!/^\+?[0-9 ().-]+$/.test(phone) || !/^\d{7,15}$/.test(phone.replace(/\D/g, ""))) {
+    return "Enter a phone number with 7 to 15 digits.";
+  }
+}
+
 export function emailError(email: string): string | undefined {
   if (!email) return "Please enter your email address.";
   if (email.length > 254 || !EMAIL_RE.test(email)) return "Please enter a valid email address, like name@company.com.";
@@ -84,7 +90,7 @@ function urlError(value: string): string | undefined {
 export type ContactPayload = {
   kind: "project" | "partner";
   name: string;
-  email: string;
+  email: string; phone: string;
   company: string;
   website: string;
   budget: string;
@@ -99,7 +105,7 @@ export function validateContact(input: Input): { data: ContactPayload; errors: E
   const data: ContactPayload = {
     kind,
     name: str(input.name, 120),
-    email: str(input.email, 300),
+    email: str(input.email, 300), phone: str(input.phone, 100),
     company: str(input.company, 160),
     website: str(input.website, 300),
     budget: str(input.budget, 40),
@@ -113,6 +119,7 @@ export function validateContact(input: Input): { data: ContactPayload; errors: E
   const set = (k: string, e?: string) => e && (errors[k] = e);
   set("name", nameError(data.name));
   set("email", emailError(data.email));
+  set("phone", phoneError(data.phone));
   set("website", urlError(data.website));
   if (data.company.length > 150) errors.company = "Please keep this under 150 characters.";
   if (data.budget && !(BUDGETS as readonly string[]).includes(data.budget)) errors.budget = "Please choose a budget from the list.";
@@ -126,7 +133,7 @@ export function validateContact(input: Input): { data: ContactPayload; errors: E
 
 export type MeetingPayload = {
   name: string;
-  email: string;
+  email: string; phone: string;
   storeUrl: string;
   notes: string;
   datetime: string;
@@ -155,7 +162,7 @@ export function isBookableInstant(instant: number, now: number): boolean {
 export function validateMeeting(input: Input, now = Date.now()): { data: MeetingPayload; errors: Errors } {
   const data: MeetingPayload = {
     name: str(input.name, 120),
-    email: str(input.email, 300),
+    email: str(input.email, 300), phone: str(input.phone, 100),
     storeUrl: str(input.storeUrl, 300),
     notes: str(input.notes, 3000),
     datetime: str(input.datetime, 40),
@@ -165,6 +172,7 @@ export function validateMeeting(input: Input, now = Date.now()): { data: Meeting
   const set = (k: string, e?: string) => e && (errors[k] = e);
   set("name", nameError(data.name));
   set("email", emailError(data.email));
+  set("phone", phoneError(data.phone));
   set("storeUrl", urlError(data.storeUrl));
   if (data.notes.length > 2000) errors.notes = "Please keep notes under 2,000 characters.";
   const instant = Date.parse(data.datetime);
@@ -177,13 +185,15 @@ export function validateMeeting(input: Input, now = Date.now()): { data: Meeting
 
 /* --------------------------------------------------------------- newsletter */
 
-export type NewsletterPayload = { email: string; name: string; source: string };
+export type NewsletterPayload = { email: string; phone: string; name: string; source: string };
 
 export function validateNewsletter(input: Input): { data: NewsletterPayload; errors: Errors } {
-  const data: NewsletterPayload = { email: str(input.email, 300), name: str(input.name, 120), source: str(input.source, 120) };
+  const data: NewsletterPayload = { email: str(input.email, 300), phone: str(input.phone, 100), name: str(input.name, 120), source: str(input.source, 120) };
   const errors: Errors = {};
   const e = emailError(data.email);
   if (e) errors.email = e;
+  const phone = phoneError(data.phone);
+  if (phone) errors.phone = phone;
   return { data, errors };
 }
 
@@ -201,7 +211,7 @@ export async function submitContact(
     const res = await fetch("/api/contact", {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify(body),
+      body: JSON.stringify({ ...body, pageUrl: window.location.href }),
     });
     const json = (await res.json().catch(() => ({}))) as ApiResponse;
     const ok = res.ok && json.ok !== false;
